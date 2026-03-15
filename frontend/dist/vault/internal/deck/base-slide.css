@@ -1,0 +1,35 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Playfair+Display:wght@700;900&display=swap');
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: #1A2B44;
+  color: #F8FAFC;
+}
+h1, h2, h3 {
+  font-family: 'Playfair Display', serif;
+  color: #F97316;
+}
+.slide-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 48px 24px;
+}
+.pillar-title {
+  font-family: 'Playfair Display', serif;
+  color: #F97316;
+  font-weight: 900;
+  font-size: 2rem;
+}
+.pillar-label {
+  color: #94A3B8;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.footnote {
+  color: #94A3B8;
+  font-size: 0.85rem;
+  margin-top: 2.5rem;
+  text-align: center;
+}

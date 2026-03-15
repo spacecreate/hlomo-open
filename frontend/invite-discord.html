@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add hlomo to Discord | hlomo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .hlomo-blue { background-color: #1A2B44; }
+        .gradient-bg { background: linear-gradient(135deg, #00D4FF 0%, #1E3A8A 100%); }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-sm">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <a href="/index.html" class="flex items-center space-x-3">
+                    <span class="text-2xl font-bold text-hlomo-blue">hlomo</span>
+                </a>
+                <a href="/dashboard.html" class="px-6 py-2 bg-hlomo-blue text-white rounded-lg hover:bg-blue-900 transition">
+                    Go to Dashboard
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-6 py-16 max-w-4xl">
+        <!-- Hero Section -->
+        <div class="text-center mb-12">
+            <div class="inline-block gradient-bg text-white px-4 py-2 rounded-full text-sm font-semibold mb-4">
+                🎮 Now on Discord
+            </div>
+            <h1 class="text-4xl md:text-5xl font-bold text-hlomo-blue mb-4">
+                Add hlomo to Your Discord Server
+            </h1>
+            <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                Your AI community assistant for events, coordination, and wellbeing — now available for Discord servers
+            </p>
+        </div>
+
+        <!-- Three Methods Grid -->
+        <div class="grid md:grid-cols-1 gap-8 mb-12">
+            
+            <!-- Method 1: Bot Invite Link -->
+            <div class="bg-white rounded-2xl shadow-lg p-8 border-2 border-purple-200">
+                <div class="flex items-center space-x-3 mb-4">
+                    <div class="w-12 h-12 gradient-bg rounded-xl flex items-center justify-center">
+                        <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+                        </svg>
+                    </div>
+                    <h2 class="text-2xl font-bold text-hlomo-blue">Invite the Bot</h2>
+                </div>
+                
+                <p class="text-gray-600 mb-6">
+                    Click below to add hlomo to your Discord server. You'll need **Manage Server** or **Administrator** permissions.
+                </p>
+
+                <a href="https://discord.com/oauth2/authorize?client_id=1429753645645303878&permissions=8&scope=bot%20applications.commands" 
+                   target="_blank"
+                   class="block w-full bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-bold text-center py-4 px-6 rounded-xl hover:from-purple-700 hover:to-indigo-700 transition shadow-lg mb-4">
+                    <svg class="inline-block w-6 h-6 mr-2 -mt-1" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+                    </svg>
+                    Add hlomo to Discord
+                </a>
+
+                <p class="text-sm text-gray-500 text-center">
+                    Permissions: Read messages, send messages, embed links, manage events
+                </p>
+            </div>
+
+        </div>
+
+        <!-- What Happens Next -->
+        <div class="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl p-8 mb-12">
+            <h2 class="text-2xl font-bold text-hlomo-blue mb-6 flex items-center">
+                <svg class="w-6 h-6 mr-2 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
+                </svg>
+                What Happens After You Add hlomo?
+            </h2>
+            
+            <div class="space-y-4">
+                <div class="flex items-start space-x-4">
+                    <div class="flex-shrink-0 w-8 h-8 bg-purple-600 text-white rounded-full flex items-center justify-center font-bold">1</div>
+                    <div>
+                        <h3 class="font-semibold text-gray-900 mb-1">Waiting Room Message</h3>
+                        <p class="text-gray-600">hlomo posts a friendly introduction in your server's system channel</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-start space-x-4">
+                    <div class="flex-shrink-0 w-8 h-8 bg-purple-600 text-white rounded-full flex items-center justify-center font-bold">2</div>
+                    <div>
+                        <h3 class="font-semibold text-gray-900 mb-1">DM Briefing (2 minutes)</h3>
+                        <p class="text-gray-600">You'll get a DM with 3 quick questions about your server's purpose and preferences</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-start space-x-4">
+                    <div class="flex-shrink-0 w-8 h-8 bg-purple-600 text-white rounded-full flex items-center justify-center font-bold">3</div>
+                    <div>
+                        <h3 class="font-semibold text-gray-900 mb-1">Charter Generation</h3>
+                        <p class="text-gray-600">hlomo creates a custom community charter based on your answers using AI</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-start space-x-4">
+                    <div class="flex-shrink-0 w-8 h-8 bg-purple-600 text-white rounded-full flex items-center justify-center font-bold">4</div>
+                    <div>
+                        <h3 class="font-semibold text-gray-900 mb-1">Go Live!</h3>
+                        <p class="text-gray-600">Approve the charter and hlomo starts monitoring your server for events, crises, and coordination opportunities</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- What hlomo Does -->
+        <div class="bg-white rounded-2xl shadow-lg p-8 mb-12">
+            <h2 class="text-2xl font-bold text-hlomo-blue mb-6">What hlomo Does in Your Server</h2>
+            
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="flex items-start space-x-3">
+                    <div class="text-2xl">📅</div>
+                    <div>
+                        <h3 class="font-semibold text-gray-900 mb-1">Event Detection</h3>
+                        <p class="text-sm text-gray-600">Automatically detects when members mention raids, game nights, meetings, or hangouts</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-start space-x-3">
+                    <div class="text-2xl">🚨</div>
+                    <div>
+                        <h3 class="font-semibold text-gray-900 mb-1">Crisis Intervention</h3>
+                        <p class="text-sm text-gray-600">Flags concerning keywords and sends crisis resources privately to members</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-start space-x-3">
+                    <div class="text-2xl">📁</div>
+                    <div>
+                        <h3 class="font-semibold text-gray-900 mb-1">File Vault (Optional)</h3>
+                        <p class="text-sm text-gray-600">Archives shared files to hlomo's secure vault with no size limits</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-start space-x-3">
+                    <div class="text-2xl">💙</div>
+                    <div>
+                        <h3 class="font-semibold text-gray-900 mb-1">Wellbeing Nudges</h3>
+                        <p class="text-sm text-gray-600">Checks in when the server goes quiet, ensuring no one is struggling silently</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-start space-x-3">
+                    <div class="text-2xl">⚡</div>
+                    <div>
+                        <h3 class="font-semibold text-gray-900 mb-1">Slash Commands</h3>
+                        <p class="text-sm text-gray-600">Use <code class="bg-gray-100 px-2 py-1 rounded text-xs">/event</code> to create events quickly</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-start space-x-3">
+                    <div class="text-2xl">📊</div>
+                    <div>
+                        <h3 class="font-semibold text-gray-900 mb-1">Health Metrics</h3>
+                        <p class="text-sm text-gray-600">Track engagement, event velocity, and community health in your dashboard</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pricing Note -->
+        <div class="bg-gradient-to-r from-green-50 to-emerald-50 border-2 border-green-200 rounded-xl p-6 text-center">
+            <p class="text-lg font-semibold text-gray-900 mb-2">
+                🎉 Free During Beta
+            </p>
+            <p class="text-gray-600">
+                hlomo is currently in beta. Add it to your server for free and help us improve!
+            </p>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-200 py-8 mt-16">
+        <div class="container mx-auto px-6 text-center">
+            <p class="text-gray-600">
+                Questions? <a href="mailto:hello@hlomo.com" class="text-purple-600 hover:text-purple-700">hello@hlomo.com</a>
+            </p>
+            <p class="text-sm text-gray-500 mt-2">
+                <a href="/index.html" class="hover:text-purple-600">Home</a> · 
+                <a href="/our-story.html" class="hover:text-purple-600">Our Story</a> · 
+                <a href="/dashboard.html" class="hover:text-purple-600">Dashboard</a>
+            </p>
+        </div>
+    </footer>
+</body>
+</html>

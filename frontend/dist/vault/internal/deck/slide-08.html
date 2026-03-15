@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slide 8: The Steward Brain Hook | Hlomo Deck</title>
+  <link rel="icon" type="image/png" href="/images/newlogo.png">
+  <link rel="stylesheet" href="/css/sovereign-core.css?v=2.9">
+  <link rel="stylesheet" href="base-slide.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Neural Network Overlay strictly contained */
+    .neural-overlay {
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background: url('data:image/svg+xml;utf8,<svg width="100%25" height="100%25" viewBox="0 0 600 400" fill="none" xmlns="http://www.w3.org/2000/svg"><g opacity="0.13"><path d="M50 200 Q150 100 300 200 T550 200" stroke="%23F97316" stroke-width="3" fill="none"/><circle cx="50" cy="200" r="8" fill="%23F97316"/><circle cx="300" cy="200" r="8" fill="%23F97316"/><circle cx="550" cy="200" r="8" fill="%23F97316"/></g></svg>');
+      background-size: cover;
+      border-radius: 1.5rem;
+    }
+  </style>
+</head>
+<body class="bg-white min-h-screen flex flex-col justify-center items-center">
+  <div class="slide-container max-w-4xl w-full px-4 py-10 relative">
+    <div class="flex flex-col items-center mb-10">
+      <img src="/images/newlogo.png" alt="Hlomo Logo" class="h-14 mb-4 drop-shadow-lg bg-white rounded-full p-1 border-2 border-hlomo-blue">
+      <h1 class="text-4xl md:text-5xl font-black text-hlomo-blue mb-2">The Steward Brain Hook</h1>
+      <h2 class="text-xl md:text-2xl font-semibold text-slate-700 mb-2">Community-Grounded Intelligence</h2>
+    </div>
+    <div class="relative bg-slate-50 rounded-2xl shadow-xl p-8 mb-10 overflow-hidden">
+      <div class="neural-overlay"></div>
+      <div class="relative z-10">
+        <div class="flex flex-col md:flex-row gap-8 mb-6">
+          <!-- Airlock Metaphor -->
+          <div class="flex-1 flex flex-col items-center">
+            <div class="text-hlomo-orange text-4xl mb-2">🔒</div>
+            <div class="font-bold text-lg text-hlomo-blue mb-1">The Airlock</div>
+            <div class="text-sm text-slate-600 text-center mb-2">Data enters raw from the Lobby, is filtered for intent, and exits as tokenized signal to the Desk.</div>
+            <div class="text-xs text-hlomo-blue font-semibold">Technical: ai-analysis-service.js, Gemini 3 Flash for stateless reasoning.</div>
+          </div>
+          <!-- Intelligence Framework -->
+          <div class="flex-1 flex flex-col items-center">
+            <div class="text-hlomo-blue text-4xl mb-2">🧠</div>
+            <div class="font-bold text-lg text-hlomo-blue mb-1">Intelligence Framework</div>
+            <ul class="text-sm text-slate-600 text-left mb-2 list-disc pl-5">
+              <li><span class="font-bold text-hlomo-blue">Grounded Reasoning:</span> Steward is anchored in the Estate’s specific Manifesto (Sanctuary, Bazaar, or Hearth). He doesn't guess; he audits against your rules.</li>
+              <li><span class="font-bold text-hlomo-blue">Stateless Interaction:</span> The AI does not "learn" from resident data. Each handshake is ephemeral—reasoning happens in the moment and is incinerated upon completion.</li>
+              <li><span class="font-bold text-hlomo-blue">Intent Capture:</span> Steward listens for logistical hooks—payments, RSVPs, or safety alerts—and provisions them to the Desk automatically.</li>
+            </ul>
+            <div class="text-xs text-hlomo-blue font-semibold">The Archetypes: The Legends (Alumni), The Bazaar (Business), The Grid (Safety).</div>
+          </div>
+        </div>
+        <div class="flex flex-col items-center mt-4">
+          <div class="text-hlomo-blue font-black text-lg mb-2">The Clinical Hook</div>
+          <div class="text-slate-700 text-base mb-2 text-center">Intelligence that respects the perimeter. Steward is a resident, not a spy.</div>
+          <div class="text-slate-400 text-sm text-center">Zero-Learning Architecture: We utilize LLMs for reasoning, never for training on resident data.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

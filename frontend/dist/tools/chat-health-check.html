@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logistics Audit | Hlomo Concierge</title>
+    <link rel="icon" type="image/png" href="../images/hlomo-favicon.png">
+    <link rel="stylesheet" href="/css/sovereign-core.css?v=2.9">
+</head>
+</body>
+<body class="bg-gray-50">
+    <div class="noise-overlay"></div>
+    <header class="header-main">
+        <div class="container mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="/index.html" class="flex items-center">
+                <img src="/images/newlogo.png" alt="Hlomo Logo" class="h-10 w-auto mr-3">
+                <span class="text-2xl font-black text-hlomo-blue uppercase tracking-tighter font-playfair">hlomo</span>
+            </a>
+            <nav class="hidden md:flex items-center space-x-8 text-[11px] font-black uppercase tracking-widest text-slate-400">
+                <a href="/index.html#diagnosis" class="hover:text-hlomo-orange transition">Diagnosis</a>
+                <a href="/articles.html" class="hover:text-hlomo-orange transition">Insights</a>
+                <a href="/about.html" class="hover:text-hlomo-orange transition">Our Story</a>
+            </nav>
+            <!-- Navigation actions removed for Sovereign perimeter -->
+        </div>
+    </header>
+    <section class="hero-punch">
+        <h1 class="text-2xl sm:text-4xl md:text-5xl font-black text-hlomo-blue mb-4 break-words leading-tight px-2">Logistics that Punch.</h1>
+        <p class="text-base sm:text-lg md:text-xl text-slate-600 font-medium mb-6 max-w-2xl mx-auto leading-relaxed px-2 break-words">Not here to comfort. Here to confront. The uncomfortable truths about your group's efficiency and the tools that are failing you.</p>
+    </section>
+    <section>
+      <div id="intro-phase">
+        <div class="audit-card">
+            <div class="flex flex-col items-center justify-center mb-8 w-full">
+                <button onclick="startAudit()" class="btn w-full max-w-xs mx-auto mb-4">Audit My Own WhatsApp Group <i class="fas fa-upload"></i></button>
+                <div class="mt-4 text-xs text-green-700 font-bold text-center bg-green-50 border border-green-200 rounded-lg px-4 py-2">
+                  <span class="font-black">Client-Side Only:</span> Your data never leaves this window. We only extract the Signal. <span class="font-black">Steward Auditor</span> parses everything locally.
+                </div>
+            </div>
+        </div>
+      </div>
+    <div class="audit-card">
+        <div id="upload-phase" class="hidden flex flex-col items-center justify-center w-full">
+                <div id="file-drop-zone" class="file-drop-zone w-full max-w-md mx-auto mb-6 flex flex-col items-center justify-center">
+                    <div id="upload-prompt" class="flex flex-col items-center justify-center w-full">
+                        <div class="text-6xl opacity-20 mb-2">📁</div>
+                        <h3 class="font-playfair text-2xl font-bold text-hlomo-blue mb-2 text-center">Select WhatsApp .txt Export</h3>
+                        <label for="file-input" class="btn btn-primary mt-4 mb-2 w-full max-w-xs text-center cursor-pointer">Browse Files</label>
+                        <input type="file" id="file-input" accept=".txt" style="display:none;">
+                        <div id="file-name" class="mt-3 text-lg text-slate-700 font-medium text-center"></div>
+                        <div class="mt-2 text-sm text-hlomo-orange font-bold text-center">Only WhatsApp .txt exports are supported.</div>
+                    </div>
+                </div>
+                <div id="upload-progress" class="hidden flex flex-col items-center justify-center w-full">
+                    <div class="text-4xl animate-spin mb-2">⚙️</div>
+                    <div class="w-full max-w-md bg-gray-200 rounded-lg h-2 overflow-hidden mb-2">
+                        <div id="progress-bar" class="bg-hlomo-orange h-full rounded-lg w-0"></div>
+                    </div>
+                </div>
+                <!-- File input moved above for better UX -->
+            </div>
+      </div>
+    </section>
+    <section id="analysis-results" class="hidden" style="margin-top:40px;">
+        <div class="audit-card card-shadow">
+            <span id="report-label" style="font-family:'Inter',sans-serif;font-size:0.9rem;color:#1b263b;font-weight:700;">Strategic Audit</span>
+            <h2 style="font-family:'Playfair Display',serif;font-size:2.5rem;color:#1a202c;margin-bottom:24px;word-break:break-word;max-width:100%;padding-left:0.5rem;padding-right:0.5rem;">Community <span style="color:#F97316;">Intelligence Report</span></h2>
+            <div style="margin-bottom:32px;">
+                <span style="font-family:'Inter',sans-serif;font-size:1.1rem;color:#374151;">Efficiency Rating</span>
+                <span id="score-value" style="font-size:2.5rem;font-weight:700;color:#F97316;margin-left:8px;">--</span>
+                <span style="font-size:1.1rem;color:#374151;">/100</span>
+            </div>
+            <div style="display:flex;gap:24px;margin-bottom:32px;">
+                <div>
+                    <span style="font-family:'Inter',sans-serif;font-size:0.9rem;color:#374151;">Network Size</span>
+                    <div id="participant-count" style="font-size:1.5rem;font-weight:700;color:#1a202c;">--</div>
+                </div>
+                <div>
+                    <span style="font-family:'Inter',sans-serif;font-size:0.9rem;color:#374151;">Noise Level</span>
+                    <div id="noise-level" style="font-size:1.5rem;font-weight:700;color:#F97316;">--</div>
+                </div>
+                <div>
+                    <span style="font-family:'Inter',sans-serif;font-size:0.9rem;color:#374151;">Signals Analysed</span>
+                    <div id="message-count" style="font-size:1.5rem;font-weight:700;color:#1a202c;">--</div>
+                </div>
+                <div>
+                    <span style="font-family:'Inter',sans-serif;font-size:0.9rem;color:#374151;">Archetype</span>
+                    <div id="archetype-name" style="font-size:1rem;font-weight:700;color:#1a202c;">--</div>
+                </div>
+            </div>
+            <div id="recommendations" style="margin-bottom:32px;"></div>
+            <div id="gravity-chart" style="margin-bottom:32px;"></div>
+            <div id="unanswered-section" class="hidden">
+                <h4 id="unanswered-title" style="font-family:'Playfair Display',serif;font-size:1.2rem;color:#1a202c;margin-bottom:16px;">The Signal Burial</h4>
+                <div id="unanswered-list"></div>
+            </div>
+            <div style="margin-top:32px;text-align:center;">
+                <!-- Deploy Steward Free button removed for Sovereign perimeter -->
+                <button onclick="location.reload()" class="btn btn-secondary" style="margin-left:16px;">Audit Another Group</button>
+            </div>
+        </div>
+    </section>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="../js/community-health-check.js"></script>
+</body>
+</body>
+</html>

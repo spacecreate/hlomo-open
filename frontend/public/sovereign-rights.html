@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sovereign Rights | Your Data, Your Choice | Hlomo</title>
+    <meta name="description" content="Complete transparency on how Hlomo handles data deletion. The Incinerator and Ghost Protocol explained.">
+    
+    <link rel="icon" type="image/png" href="images/hlomo-favicon.png">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'hlomo-blue': '#1A2B44',
+                        'hlomo-orange': '#F97316',
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        body { font-family: 'Inter', sans-serif; color: #1F2937; background-color: #F9FAFB; }
+        h1, h2, h3 { color: #1A2B44 !important; }
+        .comparison-table td, .comparison-table th { border: 1px solid #e2e8f0; padding: 1rem; }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+    <header class="bg-white/95 backdrop-blur-md fixed top-0 left-0 right-0 z-50 shadow-sm border-b border-gray-200">
+        <div class="container mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="index.html" class="flex items-center">
+                <img src="/images/newlogo.png" alt="Hlomo Logo" class="h-10 w-auto mr-3">
+                <span class="text-2xl font-bold text-hlomo-blue">hlomo</span>
+            </a>
+            <nav class="hidden md:flex items-center space-x-6 text-sm font-bold">
+                <a href="index.html#diagnosis" class="text-gray-500 hover:text-hlomo-orange transition">The Audit</a>
+                <a href="articles.html" class="text-gray-500 hover:text-hlomo-orange transition">Library</a>
+            </nav>
+            <div class="hidden md:flex items-center space-x-4">
+                <a href="auth.html" class="text-hlomo-blue font-bold hover:text-hlomo-orange transition">Log In</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="pt-32 pb-24">
+        <article class="container mx-auto px-6 max-w-4xl">
+            
+            <!-- Header -->
+            <div class="text-center mb-16">
+                <span class="inline-block py-1 px-3 rounded-full bg-red-100 text-red-700 text-xs font-bold tracking-widest uppercase mb-4">Sovereign Agreement</span>
+                <h1 class="text-4xl md:text-6xl font-extrabold text-hlomo-blue mb-6 font-playfair leading-tight">
+                    Your Data, Your Choice
+                </h1>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto leading-relaxed">
+                    Complete transparency on how Hlomo handles the <strong>Right to be Forgotten</strong>. 
+                    No fine print. No data hostage situations.
+                </p>
+            </div>
+
+            <!-- The Difference -->
+            <div class="bg-white p-10 rounded-3xl shadow-sm border border-gray-100 mb-12">
+                <h2 class="text-3xl font-bold text-hlomo-blue mb-8">WhatsApp vs. Hlomo: What "Delete" Actually Means</h2>
+                
+                <table class="comparison-table w-full text-sm">
+                    <thead class="bg-slate-50">
+                        <tr>
+                            <th class="text-left font-black uppercase tracking-wider text-xs text-slate-600">Platform</th>
+                            <th class="text-left font-black uppercase tracking-wider text-xs text-slate-600">What Happens</th>
+                            <th class="text-left font-black uppercase tracking-wider text-xs text-slate-600">Orphan Data?</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200">
+                        <tr class="bg-red-50/30">
+                            <td class="font-bold text-slate-900">WhatsApp</td>
+                            <td class="text-slate-600">
+                                Messages remain on <strong>every recipient's device</strong>. Media saved in local folders. 
+                                Screenshots persist. "Delete for Everyone" only hides the text, doesn't erase it.
+                            </td>
+                            <td class="text-center">
+                                <span class="inline-block bg-red-100 text-red-700 px-3 py-1 rounded-full text-xs font-bold">
+                                    <i class="fas fa-exclamation-triangle mr-1"></i> High
+                                </span>
+                            </td>
+                        </tr>
+                        <tr class="bg-green-50/30">
+                            <td class="font-bold text-slate-900">Hlomo</td>
+                            <td class="text-slate-600">
+                                <strong>Recursive server deletion</strong>. All ledger entries, member associations, and metadata 
+                                purged from central infrastructure. No backups. No archives. Certificate of erasure provided.
+                            </td>
+                            <td class="text-center">
+                                <span class="inline-block bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs font-bold">
+                                    <i class="fas fa-check-circle mr-1"></i> Zero
+                                </span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- The Incinerator -->
+            <div class="bg-hlomo-blue text-white p-12 rounded-3xl mb-12">
+                <div class="flex items-start gap-6 mb-8">
+                    <div class="text-6xl">🔥</div>
+                    <div>
+                        <h2 class="text-3xl font-black mb-4 text-white">The Incinerator (Admin Kill Switch)</h2>
+                        <p class="text-blue-100 text-lg leading-relaxed">
+                            When a community leader chooses to close an Estate, we execute a <strong class="text-white">recursive wipe</strong>. 
+                            This is not a "soft delete." This is obliteration.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-white/10 p-6 rounded-2xl">
+                        <h3 class="font-bold text-lg mb-3 text-white flex items-center gap-2">
+                            <i class="fas fa-list-check text-hlomo-orange"></i>
+                            What Gets Deleted
+                        </h3>
+                        <ul class="space-y-2 text-blue-100 text-sm">
+                            <li class="flex items-start gap-2">
+                                <i class="fas fa-check text-green-400 mt-1"></i>
+                                <span>All ledger entries (messages, logs, events)</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fas fa-check text-green-400 mt-1"></i>
+                                <span>Member associations and UID links</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fas fa-check text-green-400 mt-1"></i>
+                                <span>Community metadata (name, description, settings)</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fas fa-check text-green-400 mt-1"></i>
+                                <span>Storage artifacts (cover photos, uploaded files)</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fas fa-check text-green-400 mt-1"></i>
+                                <span>Sub-collections (threads, invitations, audit logs)</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-white/10 p-6 rounded-2xl">
+                        <h3 class="font-bold text-lg mb-3 text-white flex items-center gap-2">
+                            <i class="fas fa-certificate text-hlomo-orange"></i>
+                            Proof of Erasure
+                        </h3>
+                        <p class="text-blue-100 text-sm leading-relaxed mb-4">
+                            After deletion, the Admin receives a <strong class="text-white">digital certificate</strong> containing:
+                        </p>
+                        <ul class="space-y-2 text-blue-100 text-sm">
+                            <li class="flex items-start gap-2">
+                                <i class="fas fa-file-contract text-green-400 mt-1"></i>
+                                <span>Timestamped audit trail of the deletion</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fas fa-fingerprint text-green-400 mt-1"></i>
+                                <span>Verification hash for legal compliance</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fas fa-users text-green-400 mt-1"></i>
+                                <span>Resident count and data volume deleted</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fas fa-shield-halved text-green-400 mt-1"></i>
+                                <span>POPIA/GDPR compliance statement</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Individual Incineration -->
+            <div class="bg-slate-50 border-2 border-slate-200 p-12 rounded-3xl mb-12">
+                <div class="flex items-start gap-6 mb-8">
+                    <div class="text-6xl">🔥</div>
+                    <div>
+                        <h2 class="text-3xl font-black mb-4">Individual Incineration (Sovereign Deletion)</h2>
+                        <p class="text-slate-600 text-lg leading-relaxed">
+                            A Resident can invoke Individual Incineration to <strong class="text-hlomo-blue">vanish from the architecture</strong>.
+                            This goes beyond "leaving the group"—it's complete identity scrubbing, executed as a Sovereign Deletion.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 rounded-2xl border border-slate-200">
+                    <h3 class="font-bold text-xl mb-6 flex items-center gap-2">
+                        <i class="fas fa-user-slash text-purple-600"></i>
+                        What Happens When You Incinerate
+                    </h3>
+                    <ol class="space-y-4">
+                        <li class="flex items-start gap-4">
+                            <span class="flex-shrink-0 w-8 h-8 bg-purple-100 text-purple-700 rounded-full flex items-center justify-center font-black text-sm">1</span>
+                            <div>
+                                <p class="font-bold text-slate-900 mb-1">Resident Record Deleted</p>
+                                <p class="text-slate-600 text-sm">Your profile is removed from the <code class="bg-slate-100 px-2 py-1 rounded text-xs">residents</code> collection.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <span class="flex-shrink-0 w-8 h-8 bg-purple-100 text-purple-700 rounded-full flex items-center justify-center font-black text-sm">2</span>
+                            <div>
+                                <p class="font-bold text-slate-900 mb-1">Community Memberships Severed</p>
+                                <p class="text-slate-600 text-sm">Your UID is removed from all <code class="bg-slate-100 px-2 py-1 rounded text-xs">memberIds</code> arrays across communities.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <span class="flex-shrink-0 w-8 h-8 bg-purple-100 text-purple-700 rounded-full flex items-center justify-center font-black text-sm">3</span>
+                            <div>
+                                <p class="font-bold text-slate-900 mb-1">Authentication Keys Deleted</p>
+                                <p class="text-slate-600 text-sm">Your Firebase Auth account is <strong>permanently deleted</strong>. You cannot log in again with that email.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <span class="flex-shrink-0 w-8 h-8 bg-purple-100 text-purple-700 rounded-full flex items-center justify-center font-black text-sm">4</span>
+                            <div>
+                                <p class="font-bold text-slate-900 mb-1">Audit Log Created</p>
+                                <p class="text-slate-600 text-sm">An anonymous entry is logged: "Resident identity incinerated from X communities."</p>
+                            </div>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- Legal Framework -->
+            <div class="bg-white p-10 rounded-3xl shadow-sm border border-gray-100 mb-12">
+                <h2 class="text-3xl font-bold text-hlomo-blue mb-6">Legal Compliance Framework</h2>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="font-bold text-lg mb-4 flex items-center gap-2">
+                            <i class="fas fa-balance-scale text-hlomo-orange"></i>
+                            POPIA (South Africa)
+                        </h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            The Protection of Personal Information Act (2013) grants individuals the right to request 
+                            deletion of their personal data. Hlomo's Incinerator and Ghost Protocol exceed POPIA's requirements 
+                            by providing <strong>timestamped proof of erasure</strong>.
+                        </p>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-lg mb-4 flex items-center gap-2">
+                            <i class="fas fa-flag-checkered text-hlomo-orange"></i>
+                            GDPR (Europe)
+                        </h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            Article 17 of the General Data Protection Regulation establishes the "Right to be Forgotten." 
+                            Unlike platforms that archive deleted data for 90+ days, Hlomo executes <strong>immediate, 
+                            irreversible deletion</strong>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Certificate Verification Tool -->
+            <div class="bg-gradient-to-br from-green-50 to-blue-50 p-10 rounded-3xl border-2 border-green-200 mb-12">
+                <div class="flex items-start gap-6">
+                    <div class="flex-shrink-0">
+                        <div class="w-16 h-16 bg-green-100 rounded-2xl flex items-center justify-center">
+                            <i class="fas fa-shield-check text-3xl text-green-600"></i>
+                        </div>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-2xl font-bold text-hlomo-blue mb-3">Independent Certificate Verification</h3>
+                        <p class="text-slate-700 leading-relaxed mb-6">
+                            When an Estate is deleted, Hlomo generates a <strong>cryptographically signed erasure certificate</strong> 
+                            with a SHA-256 verification hash. Anyone can verify the certificate's authenticity without contacting Hlomo—perfect 
+                            for legal proceedings, audits, or regulatory compliance.
+                        </p>
+                        <a href="verify-certificate.html" class="inline-flex items-center gap-2 bg-green-600 text-white px-6 py-3 rounded-xl font-bold hover:bg-green-700 transition shadow-lg">
+                            <i class="fas fa-fingerprint"></i>
+                            Open Certificate Verifier
+                        </a>
+                        <p class="text-xs text-slate-500 mt-3">
+                            <i class="fas fa-info-circle mr-1"></i>
+                            Upload any Hlomo erasure certificate to verify its cryptographic signature
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CTA -->
+            <div class="bg-hlomo-blue text-white p-10 rounded-3xl text-center">
+                <h3 class="text-3xl font-bold mb-4" style="color: white !important;">Ready to Own Your Data?</h3>
+                <p class="text-lg mb-6 text-gray-200">
+                    Join the Chapter Three leaders building sovereign communities with real deletion rights.
+                </p>
+                <a href="auth.html" class="inline-block bg-hlomo-orange text-white px-8 py-3 rounded-full font-bold text-lg hover:bg-orange-600 transition shadow-lg">
+                    Start Your Pilot
+                </a>
+            </div>
+
+        </article>
+    </main>
+
+    <footer class="bg-hlomo-blue text-white py-12 border-t border-white/10">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="text-center md:text-left">
+                    <p class="text-sm text-gray-300">© 2026 Hlomo (Pty) Ltd. Built in Cape Town.</p>
+                </div>
+                <div class="flex gap-6 text-sm font-medium text-gray-300">
+                    <a href="privacy.html" class="hover:text-white transition">Privacy</a>
+                    <a href="articles.html" class="hover:text-white transition">Library</a>
+                    <a href="index.html" class="hover:text-white transition">Home</a>
+                    <a href="sovereign-rights.html" class="hover:text-white transition">Sovereign Rights</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

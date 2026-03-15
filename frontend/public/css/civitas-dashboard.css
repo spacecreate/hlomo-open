@@ -1,0 +1,24 @@
+/* Civitas Dashboard Theme */
+.civitas-theme {
+    background: #f8fafc;
+    color: #1A2B44;
+}
+.civitas-theme .card {
+    border-color: #F97316;
+    box-shadow: 0 4px 24px rgba(26,43,68,0.08);
+}
+.civitas-theme .btn-primary {
+    background: #F97316;
+    color: #fff;
+    border: none;
+    box-shadow: 0 2px 8px rgba(249,115,22,0.12);
+}
+.civitas-theme .font-playfair {
+    font-family: 'Playfair Display', serif;
+}
+.civitas-theme .text-hlomo-blue {
+    color: #1A2B44;
+}
+.civitas-theme .text-hlomo-orange {
+    color: #F97316;
+}

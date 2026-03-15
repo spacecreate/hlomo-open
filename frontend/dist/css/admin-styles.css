@@ -1,0 +1,259 @@
+/* /public/css/admin-styles.css */
+
+/* --- Font Imports --- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap');
+
+/* --- Root Variables & Base Styles --- */
+:root {
+    --font-header: 'Playfair Display', serif;
+    --font-body: 'Inter', sans-serif;
+    --color-text: #1e293b; /* slate-800 */
+    --color-text-light: #475569; /* slate-600 */
+    --color-bg: #f1f5f9; /* slate-100 */
+    --color-surface: #ffffff;
+    --color-border: #cbd5e1; /* slate-300 */
+    --color-primary: #0f172a; /* slate-900 */
+    --color-accent: #dc2626; /* red-600 for logout/cancel */
+    --shadow-tactile: 4px 4px 0px 0px rgba(26, 43, 68, 1);
+    --shadow-card: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+}
+
+body {
+    background-color: var(--color-bg);
+    font-family: var(--font-body);
+    color: var(--color-text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* --- Auth Container --- */
+#auth-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 1rem;
+}
+
+.auth-box {
+    background-color: var(--color-surface);
+    padding: 2.5rem;
+    border-radius: 0.5rem;
+    box-shadow: var(--shadow-card);
+    text-align: center;
+    max-width: 400px;
+    width: 100%;
+    border: 1px solid var(--color-border);
+}
+
+.auth-box h1 {
+    font-family: var(--font-header);
+    font-size: 2.25rem;
+    color: var(--color-primary);
+    margin-bottom: 0.5rem;
+}
+
+.auth-box p {
+    color: var(--color-text-light);
+    margin-bottom: 2rem;
+}
+
+/* --- Dashboard --- */
+#dashboard-container {
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.dashboard-header h1 {
+    font-family: var(--font-header);
+    font-size: 2.5rem;
+    color: var(--color-primary);
+}
+
+/* --- Tactile Buttons --- */
+.btn {
+    display: inline-block;
+    font-family: var(--font-body);
+    font-weight: 600;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.375rem;
+    cursor: pointer;
+    transition: transform 0.1s ease-out, box-shadow 0.1s ease-out;
+    border: 2px solid var(--color-primary);
+}
+
+.btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0px 0px rgba(26, 43, 68, 1) !important;
+}
+
+.btn-primary {
+    background-color: var(--color-primary);
+    color: var(--color-surface);
+    box-shadow: var(--shadow-tactile);
+}
+
+.btn-accent {
+    background-color: var(--color-accent);
+    color: var(--color-surface);
+    border-color: var(--color-accent);
+    box-shadow: 4px 4px 0px 0px #991b1b; /* red-800 */
+}
+.btn-accent:active {
+    box-shadow: 2px 2px 0px 0px #991b1b !important;
+}
+
+
+/* --- Cards --- */
+.card {
+    background-color: var(--color-surface);
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+    box-shadow: var(--shadow-card);
+    margin-bottom: 2rem;
+    border: 1px solid var(--color-border);
+}
+
+.card-header {
+    font-family: var(--font-header);
+    font-size: 1.75rem;
+    color: var(--color-primary);
+    margin-bottom: 1.5rem;
+}
+
+/* --- Form Elements --- */
+.form-textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--color-border);
+    border-radius: 0.375rem;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    margin-bottom: 1rem;
+    transition: border-color 0.2s;
+}
+
+.form-textarea:focus {
+    outline: none;
+    border-color: var(--color-primary);
+}
+
+/* --- Grid for Bazaar Items --- */
+#pending-bazaar-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.bazaar-item-card {
+    border: 1px solid var(--color-border);
+    border-radius: 0.5rem;
+    overflow: hidden;
+    background-color: #f8fafc; /* slate-50 */
+}
+
+.bazaar-item-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.bazaar-item-card-content {
+    padding: 1rem;
+}
+
+.bazaar-item-card-content h3 {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.bazaar-item-card-content p {
+    font-size: 0.875rem;
+    color: var(--color-text-light);
+    margin-bottom: 1rem;
+}
+
+.bazaar-item-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.bazaar-item-actions .btn {
+    flex-grow: 1;
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+}
+
+.btn-approve {
+    background-color: #16a34a; /* green-600 */
+    color: white;
+    border-color: #16a34a;
+    box-shadow: 4px 4px 0px 0px #14532d; /* green-900 */
+}
+.btn-approve:active {
+    box-shadow: 2px 2px 0px 0px #14532d !important;
+}
+
+.btn-decline {
+    background-color: var(--color-accent);
+    color: white;
+    border-color: var(--color-accent);
+    box-shadow: 4px 4px 0px 0px #991b1b; /* red-800 */
+}
+.btn-decline:active {
+    box-shadow: 2px 2px 0px 0px #991b1b !important;
+}
+
+
+/* --- Modal --- */
+#confirmation-modal {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(15, 23, 42, 0.8); /* slate-900 with opacity */
+    display: none; /* Initially hidden */
+    align-items: center;
+    justify-content: center;
+    z-index: 50;
+}
+
+.modal-content {
+    background-color: var(--color-surface);
+    padding: 2rem;
+    border-radius: 0.5rem;
+    box-shadow: var(--shadow-card);
+    text-align: center;
+    max-width: 450px;
+    width: 100%;
+}
+
+.modal-content h3 {
+    font-family: var(--font-header);
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.modal-content #modal-message-preview {
+    background-color: var(--color-bg);
+    padding: 1rem;
+    border-radius: 0.375rem;
+    margin-bottom: 1.5rem;
+    border: 1px dashed var(--color-border);
+    color: var(--color-text-light);
+    font-style: italic;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sovereign Mechanics | Hlomo OS</title>
+    <style>
+        :root { --gold: #c5a059; --dark: #1a1a1a; --light: #f4f4f4; --grey: #888; }
+        body { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; line-height: 1.6; color: var(--dark); background: white; margin: 0; padding: 0; }
+        .container { max-width: 800px; margin: 0 auto; padding: 40px 20px; }
+        header { border-bottom: 2px solid var(--gold); margin-bottom: 40px; padding-bottom: 20px; }
+        h1 { font-weight: 300; letter-spacing: 2px; text-transform: uppercase; margin: 0; color: var(--dark); }
+        .meta { color: var(--grey); font-size: 0.9em; margin-top: 5px; }
+        h2 { border-left: 4px solid var(--gold); padding-left: 15px; margin-top: 40px; font-weight: 400; color: var(--dark); }
+        p { margin-bottom: 20px; text-align: justify; }
+        .appendix-table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 0.9em; }
+        .appendix-table th, .appendix-table td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        .appendix-table th { background: var(--light); font-weight: bold; }
+        .callout { background: var(--light); padding: 20px; border-radius: 4px; border-left: 4px solid var(--dark); margin: 30px 0; }
+        footer { margin-top: 60px; padding-top: 20px; border-top: 1px solid #eee; text-align: center; }
+        .btn { display: inline-block; background: var(--dark); color: white; padding: 12px 24px; text-decoration: none; border-radius: 4px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Sovereign Mechanics</h1>
+            <div class="meta">Doc ID: 03-SM | Protocol: hlomo-v2.1 | Status: Confirmed</div>
+        </header>
+
+        <section>
+            <h2>I. The Key Ring (Identity Sovereignty)</h2>
+            <p>Standard digital identity is a "Silo." You are trapped in an app’s database. In the Hlomo OS, your identity is a <strong>Key Ring</strong>. Your WhatsApp ID serves as the sovereign anchor. When you join an Estate (INGO Field Office, Private Club, or Family Office), you are issued a digital key. Using the <em>Switch</em> command, the Concierge rotates your active context, allowing you to move between estates without data leakage.</p>
+        </section>
+
+        
+
+        <section>
+            <h2>II. The Metadata Interceptor</h2>
+            <p>Most professional groups fail due to "Metadata Drift"—vital photos and locations are lost in the conversational scroll. The Interceptor captures high-value metadata at the Airlock and anchors it directly to the Community Ledger. This provides Operational Relief: the Director sees a map; the Resident sees a chat.</p>
+        </section>
+
+        <section>
+            <h2>III. Ledger vs. Vault</h2>
+            <p>The <strong>Community Ledger</strong> is an immutable record of professional actions (e.g., SitReps). It is owned by the Estate. The <strong>Resident Vault</strong> is a private repository for your personal capabilities and "Gold." The Estate has no access to your Vault; the Resident has full access to the Ledger.</p>
+        </section>
+
+        <section class="callout">
+            <h2>IV. Technical Appendix: The Field Pulse Ledger</h2>
+            <table class="appendix-table">
+                <thead>
+                    <tr><th>Field</th><th>Type</th><th>Purpose</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>agentId</td><td>String</td><td>The Resident’s Sovereign Anchor (WhatsApp ID)</td></tr>
+                    <tr><td>timestamp</td><td>Timestamp</td><td>Immutable temporal proof of the SitRep</td></tr>
+                    <tr><td>location</td><td>GeoPoint</td><td>Map-ready coordinates for the Desk</td></tr>
+                    <tr><td>estateId</td><td>String</td><td>Isolation of data to a specific community</td></tr>
+                    <tr><td>type</td><td>Enum</td><td>Categorization (e.g., check_in, hazard, logistics)</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <footer>
+            <p>This document is served by the Hlomo Librarian.</p>
+            <a href="https://wa.me/your-number" class="btn">Return to the Lobby</a>
+        </footer>
+    </div>
+</body>
+</html>

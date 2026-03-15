@@ -1,0 +1,45 @@
+node_modules/
+.DS_Store
+*.log
+.vscode/
+*.swp
+*.swo
+*~
+.idea/
+
+# Environment variables and secrets
+.env
+.env.*
+.env.local
+.env.*.local
+!.env.example
+
+# Firebase
+.firebase/
+firebase-debug.log
+firebase-debug.*.log
+
+# Functions secrets
+functions/.env.*
+!functions/.env.example
+
+# Local secrets backup (NEVER COMMIT)
+SECRETS-BACKUP.txt
+*-SECRETS*.txt
+*.secret
+
+# Service Account and JSON secrets
+service-account.json
+*.json
+
+# --- HLOMO SECRETS (NEVER COMMIT) ---
+serviceAccountKey.json
+*serviceAccount*.json
+Twilio*.txt
+*.pem
+*.key
+.env
+
+# --- LOCAL SCRIPTS & SCRATCHPADS ---
+*.ps1
+*whatsapp-*.txt

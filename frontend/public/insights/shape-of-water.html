@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Shape of Water: 5 Community Archetypes | Hlomo</title>
+    <meta name="description" content="A field guide to the 5 archetypes of community. Stop treating your Alumni Network like a Bazaar.">
+    
+    <link rel="icon" type="image/png" href="../images/hlomo-favicon.png">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'hlomo-blue': '#1A2B44',
+                        'hlomo-orange': '#F97316',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        body { font-family: 'Inter', sans-serif; color: #1F2937; background-color: #F9FAFB; }
+        
+        /* NUCLEAR CONTRAST OVERRIDES */
+        p, li, span, div, td, th { color: #374151; } 
+        h1, h2, h3, h4, h5, h6 { color: #1A2B44 !important; } 
+        
+        /* Dark Footer Overrides */
+        .bg-hlomo-blue p, .bg-hlomo-blue a, .bg-hlomo-blue span { color: #E5E7EB !important; }
+        
+        /* Archetype Cards */
+        .archetype-card { border-left: 6px solid #F97316; background: #fff; border-radius: 12px; margin-bottom: 2rem; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); padding: 1.5rem; transition: transform 0.2s; }
+        .archetype-card:hover { transform: translateY(-2px); box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); }
+        
+        /* Table Styles */
+        .matrix-table th { background-color: #1A2B44; color: white !important; padding: 12px; }
+        .matrix-table td { border-bottom: 1px solid #E5E7EB; padding: 12px; font-size: 0.9rem; }
+        .matrix-table tr:hover { background-color: #F3F4F6; }
+
+        /* Steward Animation */
+        .bro-fab { animation: float 3s ease-in-out infinite; }
+        @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-10px); } 100% { transform: translateY(0px); } }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+    <header class="bg-white/95 backdrop-blur-md fixed top-0 left-0 right-0 z-50 shadow-sm border-b border-gray-200">
+        <div class="container mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="../index.html" class="flex items-center">
+                <img src="/images/newlogo.png" alt="Hlomo Logo" class="h-10 w-auto mr-3">
+                <span class="text-2xl font-bold text-hlomo-blue">hlomo</span>
+            </a>
+            <nav class="hidden md:flex items-center space-x-6 text-sm font-bold">
+                <a href="../articles.html" class="text-gray-500 hover:text-hlomo-orange transition flex items-center gap-2">
+                    <i class="fas fa-arrow-left"></i> Back to Library
+                </a>
+            </nav>
+            <div class="hidden md:flex items-center space-x-4">
+                <a href="../admin.html" class="text-hlomo-blue font-bold hover:text-hlomo-orange transition">Log In</a>
+                <a href="../tools/chat-health-check.html" class="bg-hlomo-blue text-white px-5 py-2 rounded-full font-bold hover:bg-gray-800 transition">Try Steward</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="pt-32 pb-24">
+        <article class="container mx-auto px-6 max-w-4xl">
+            
+            <div class="text-center mb-12">
+                <span class="inline-block py-1 px-3 rounded-full bg-orange-100 text-hlomo-orange text-xs font-bold tracking-widest uppercase mb-4">Framework</span>
+                <h1 class="text-4xl md:text-6xl font-extrabold text-hlomo-blue mb-6 font-playfair leading-tight">
+                    The Shape of Water
+                </h1>
+                <h2 class="text-xl md:text-2xl text-gray-600 font-medium mb-8">
+                    The Five Archetypes of WhatsApp Groups
+                </h2>
+                <div class="flex justify-center items-center gap-4 text-sm text-gray-500 font-medium">
+                    <span>By Monty</span>
+                    <span>•</span>
+                    <span>6 min read</span>
+                </div>
+            </div>
+
+            <div class="prose prose-lg max-w-none text-gray-700 mb-12">
+                <p class="text-xl leading-relaxed font-medium">
+                    WhatsApp treats every group exactly the same. Whether you are coordinating a funeral, trading stocks, or reporting a hijacking, the interface is identical: a chronological feed of text bubbles.
+                </p>
+                <p class="font-bold text-hlomo-orange">This is a design flaw.</p>
+                <p>
+                    Communities are not lists of phone numbers. They are living organisms with distinct topologies. Through the analysis of 5+ years of data at Hlomo, we have identified five distinct "Shapes" of community.
+                </p>
+                <p class="font-bold text-hlomo-blue">
+                    Understanding which shape your group is determines whether it survives or dies.
+                </p>
+            </div>
+
+            <div class="archetype-card">
+                <div class="flex items-center mb-4">
+                    <span class="text-4xl mr-4">🧟</span>
+                    <div>
+                        <h3 class="text-2xl font-bold text-hlomo-blue">ARCHETYPE 1: THE ZOMBIE</h3>
+                        <div class="text-sm text-gray-500 font-bold uppercase tracking-wide">The Default Failure State</div>
+                    </div>
+                </div>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <p class="mb-2"><strong class="text-hlomo-blue">Definition:</strong> A group that has outlived its purpose but refuses to die. It sits in your chat list, generating guilt and "notification fatigue".</p>
+                        <p class="mb-2"><strong class="text-hlomo-blue">Symptoms:</strong> The "Birthday Loop" (only activity is automated birthday messages), Polite Silence, Context Drift.</p>
+                    </div>
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <p class="mb-2"><strong class="text-hlomo-blue">Physics:</strong> Social Capital: Low. Utility: Zero.</p>
+                        <p><strong class="text-hlomo-orange">The Hlomo Fix:</strong> <em>The Hospice.</em> Steward detects the loop and offers to archive memories (Mercy) or trigger a Reunion Event (Purpose).</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="archetype-card">
+                <div class="flex items-center mb-4">
+                    <span class="text-4xl mr-4">🧶</span>
+                    <div>
+                        <h3 class="text-2xl font-bold text-hlomo-blue">ARCHETYPE 2: THE MESH</h3>
+                        <div class="text-sm text-gray-500 font-bold uppercase tracking-wide">The "Family" Dynamic</div>
+                    </div>
+                </div>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <p class="mb-2"><strong class="text-hlomo-blue">Definition:</strong> A high-trust, high-warmth network where every node is connected to every other node. No central "Boss"; a web of affection.</p>
+                        <p class="mb-2"><strong class="text-hlomo-blue">Symptoms:</strong> Stream of Consciousness, High Velocity, Memory Leak (photos buried instantly).</p>
+                    </div>
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <p class="mb-2"><strong class="text-hlomo-blue">Physics:</strong> Social Capital: High. Utility: Low (disorganized).</p>
+                        <p><strong class="text-hlomo-orange">The Hlomo Fix:</strong> <em>The Archivist.</em> Steward auto-saves photos to the Vault and tracks critical dates. Goal: Preservation & Belonging.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="archetype-card">
+                <div class="flex items-center mb-4">
+                    <span class="text-4xl mr-4">⚡</span>
+                    <div>
+                        <h3 class="text-2xl font-bold text-hlomo-blue">ARCHETYPE 3: THE GRID</h3>
+                        <div class="text-sm text-gray-500 font-bold uppercase tracking-wide">The "Utility" Dynamic</div>
+                    </div>
+                </div>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <p class="mb-2"><strong class="text-hlomo-blue">Definition:</strong> Low-trust, high-reliance. Neighbors who may not like each other but need each other for survival (security, water, power).</p>
+                        <p class="mb-2"><strong class="text-hlomo-blue">Symptoms:</strong> Dormant-Explosive, Redundancy (many ask same question), Active Core (few do most work).</p>
+                    </div>
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <p class="mb-2"><strong class="text-hlomo-blue">Physics:</strong> Social Capital: Low. Utility: High.</p>
+                        <p><strong class="text-hlomo-orange">The Hlomo Fix:</strong> <em>The Dispatcher.</em> Steward intercepts redundant questions ("Is the power off?") and posts a Status Board. Goal: Speed & Silence.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="archetype-card">
+                <div class="flex items-center mb-4">
+                    <span class="text-4xl mr-4">📡</span>
+                    <div>
+                        <h3 class="text-2xl font-bold text-hlomo-blue">ARCHETYPE 4: THE SIGNAL</h3>
+                        <div class="text-sm text-gray-500 font-bold uppercase tracking-wide">The "Alumni" Dynamic</div>
+                    </div>
+                </div>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <p class="mb-2"><strong class="text-hlomo-blue">Definition:</strong> A high-value network of peers. Busy, influential, dispersed. They crave value but fear noise.</p>
+                        <p class="mb-2"><strong class="text-hlomo-blue">Symptoms:</strong> Ego Barrier, Rolodex Fallacy, Missed Connections due to "Context Collapse".</p>
+                    </div>
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <p class="mb-2"><strong class="text-hlomo-blue">Physics:</strong> Social Capital: High. Utility: High (Potential).</p>
+                        <p><strong class="text-hlomo-orange">The Hlomo Fix:</strong> <em>The Broker.</em> Steward does private routing and introductions. Harmony facilitates meetups. Goal: Return on Investment (ROI).</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="archetype-card">
+                <div class="flex items-center mb-4">
+                    <span class="text-4xl mr-4">⚖️</span>
+                    <div>
+                        <h3 class="text-2xl font-bold text-hlomo-blue">ARCHETYPE 5: THE BAZAAR</h3>
+                        <div class="text-sm text-gray-500 font-bold uppercase tracking-wide">The "Microretail" Dynamic</div>
+                    </div>
+                </div>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <p class="mb-2"><strong class="text-hlomo-blue">Definition:</strong> A community of micro-entrepreneurs. A noisy marketplace trapped inside a chat room.</p>
+                        <p class="mb-2"><strong class="text-hlomo-blue">Symptoms:</strong> The Shouting Match, Feed Decay, Transaction Fatigue.</p>
+                    </div>
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <p class="mb-2"><strong class="text-hlomo-blue">Physics:</strong> Social Capital: Medium. Utility: High.</p>
+                        <p><strong class="text-hlomo-orange">The Hlomo Fix:</strong> <em>The Mall Manager.</em> Steward catalogs product posts into a searchable Desk. Goal: Liquidity & Sustainability.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-12 bg-white rounded-xl shadow-lg overflow-hidden border border-gray-200">
+                <h3 class="text-xl font-bold text-center py-4 bg-gray-50 border-b border-gray-200 text-hlomo-blue">The Archetype Matrix</h3>
+                <div class="overflow-x-auto">
+                    <table class="matrix-table w-full text-left">
+                        <thead>
+                            <tr>
+                                <th>Archetype</th>
+                                <th>Primary Emotion</th>
+                                <th>Killer Friction</th>
+                                <th>Concierge Role</th>
+                                <th>Success Metric</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>ZOMBIE</strong></td><td>Guilt / Apathy</td><td>Notification Fatigue</td><td>The Hospice</td><td>Group Exit</td></tr>
+                            <tr><td><strong>MESH</strong></td><td>Love / Nostalgia</td><td>Memory Loss</td><td>The Archivist</td><td>Content Saved</td></tr>
+                            <tr><td><strong>GRID</strong></td><td>Panic / Anxiety</td><td>Redundancy</td><td>The Dispatcher</td><td>Silence</td></tr>
+                            <tr><td><strong>SIGNAL</strong></td><td>Respect / FOMO</td><td>Ego / Noise</td><td>The Broker</td><td>Deal Flow</td></tr>
+                            <tr><td><strong>BAZAAR</strong></td><td>Hope / Greed</td><td>Shouting Match</td><td>Mall Manager</td><td>Liquidity</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="mt-16 text-center">
+                <h3 class="text-2xl font-bold text-hlomo-blue mb-4">Curious which shape your group is?</h3>
+                <p class="text-gray-600 mb-8 max-w-xl mx-auto">Upload your chat history (privately) and let Steward diagnose your topology.</p>
+                <a href="../tools/chat-health-check.html" class="inline-block bg-hlomo-orange text-white font-bold px-8 py-4 rounded-lg hover:bg-orange-600 transition shadow-lg transform hover:-translate-y-1">
+                    Diagnose My Group
+                </a>
+            </div>
+<div id="share-buttons"></div>
+        </article>
+    </main>
+
+    <footer class="bg-hlomo-blue text-white py-12 border-t border-white/10">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="text-sm text-gray-400">
+                    &copy; 2026 Hlomo (Pty) Ltd. Built in Cape Town.
+                </div>
+                <div class="flex gap-6 text-sm font-medium">
+                    <a href="../privacy.html" class="hover:text-white transition">Privacy</a>
+                    <a href="../contact.html" class="hover:text-white transition">Contact</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <a href="../tools/chat-health-check.html" target="_blank" class="bro-fab bg-hlomo-orange text-white px-6 py-4 rounded-full shadow-2xl font-bold flex items-center gap-3 border-2 border-white hover:bg-orange-600" style="color: white !important;">
+        <i class="fas fa-bell text-2xl"></i>
+        <div class="text-left leading-tight">
+            <div class="text-xs uppercase opacity-80">AI Assistant</div>
+            <div>Chat with Steward</div>
+        </div>
+    </a>
+
+    <script type="module" src="../js/firebase-init.js"></script>
+    <script type="module" src="../js/main.js"></script>
+    <script src="../js/hlomo-live-chat.js"></script>
+<script src="../js/article-share.js"></script>
+</body>
+</html>

@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="facebook-domain-verification" content="lzl1q67cjnuma4f23bzce7wstlestf" />
+    <title>hlomo | The Sovereign Social OS</title>
+    
+    <link rel="icon" type="image/png" href="images/hlomo-favicon.png">
+    
+    <script>
+        !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.async=!0,p.src=s.api_host+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled onFeatureFlags getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures getActiveMatchingSurveys getSurveys".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+        posthog.init('phc_MDkdfVwGGPiGvi5HSlrzY0oxKvkIuqvDFgTOUeCN1Mu',{api_host:'https://us.posthog.com', person_profiles: 'identified_only'})
+    </script>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'hlomo-blue': '#1A2B44',
+                        'hlomo-orange': '#F97316',
+                        'hlomo-slate': '#0F172A',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        body { font-family: 'Inter', sans-serif; color: #1F2937; }
+        h1, h2, h3 { font-family: 'Playfair Display', serif; color: #1A2B44 !important; }
+        .btn-shadow { box-shadow: 4px 4px 0px 0px rgba(26, 43, 68, 1); }
+        .bro-fab { animation: float 3s ease-in-out infinite; }
+        @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-10px); } 100% { transform: translateY(0px); } }
+    </style>
+  <script type="module" crossorigin src="/assets/index-B5Qt9EMX.js"></script>
+</head>
+<body class="bg-white">
+
+    <header class="bg-white/95 backdrop-blur-md fixed top-0 left-0 right-0 z-50 shadow-sm border-b border-gray-100">
+        <div class="container mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="#hero" class="flex items-center">
+                <img src="images/newlogo.png" alt="Hlomo Logo" class="h-10 w-auto mr-3">
+                <span class="text-2xl font-black text-hlomo-blue uppercase tracking-tighter">hlomo</span>
+            </a>
+            <nav class="hidden lg:flex items-center space-x-8 text-[11px] font-black uppercase tracking-widest text-slate-400">
+                <a href="#diagnosis" class="hover:text-hlomo-orange transition">The Audit</a>
+                <a href="#architecture" class="hover:text-hlomo-orange transition">Lobby & Desk</a>
+                <a href="articles.html" class="hover:text-hlomo-orange transition">Library</a>
+            </nav>
+            <div class="flex items-center space-x-4">
+                <a href="auth.html" class="text-xs font-black uppercase tracking-widest text-hlomo-blue hover:text-hlomo-orange transition">Log In</a>
+                <a href="auth.html" class="bg-hlomo-blue text-white px-6 py-2 rounded-full text-xs font-black uppercase tracking-widest hover:bg-hlomo-slate transition">Join</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="hero" class="pt-40 pb-24 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="flex flex-col lg:flex-row items-center gap-16">
+                    <div class="flex-1 text-left">
+                        <span class="inline-block py-1 px-3 border-2 border-hlomo-orange rounded-lg text-[10px] font-black tracking-[0.3em] uppercase mb-6 text-hlomo-orange">
+                            The Sovereign Social OS
+                        </span>
+                        <h1 class="text-5xl md:text-7xl font-black text-hlomo-blue tracking-tight leading-[1.1] mb-8">
+                            Reclaim Your <br><span class="text-hlomo-orange">Community Signal.</span>
+                        </h1>
+                        <p class="text-xl md:text-2xl text-slate-500 font-medium mb-10 max-w-2xl leading-relaxed">
+                            A sovereign toolkit for leaders of groups that have outgrown the noise of WhatsApp. Move beyond "Users" to <strong class="text-hlomo-blue">Residents.</strong>
+                        </p>
+                        
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <a href="auth.html" class="bg-hlomo-blue text-white font-black px-10 py-5 rounded-2xl text-sm uppercase tracking-widest shadow-xl hover:bg-hlomo-slate transition transform active:scale-95 text-center">
+                                Open the Desk
+                            </a>
+                            <a href="auth.html" class="bg-white border-2 border-hlomo-orange text-hlomo-orange font-black px-10 py-5 rounded-2xl text-sm uppercase tracking-widest hover:bg-hlomo-orange hover:text-white transition text-center flex items-center justify-center gap-2">
+                                🤙 Run Logistics Audit
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="flex-1 hidden lg:block">
+                        <div class="relative">
+                            <div class="absolute inset-0 bg-hlomo-orange/10 blur-3xl rounded-full"></div>
+                            <div class="relative bg-white border-2 border-slate-100 p-12 rounded-[60px] shadow-2xl">
+                                <div class="text-center">
+                                    <div class="text-8xl mb-6">🏛️</div>
+                                    <h3 class="text-2xl font-black text-hlomo-blue uppercase tracking-tight">Sovereign<br>Architecture</h3>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-24 bg-slate-50 border-y border-slate-100">
+            <div class="container mx-auto px-6">
+                <div class="max-w-4xl mx-auto text-center">
+                    <h2 class="text-4xl font-black text-hlomo-blue mb-16">The Onboarding Journey</h2>
+                    <div class="grid md:grid-cols-3 gap-12">
+                        <div class="p-8 bg-white rounded-3xl shadow-sm border border-slate-100 group hover:border-hlomo-orange transition">
+                            <div class="w-14 h-14 bg-blue-50 rounded-2xl flex items-center justify-center text-hlomo-blue text-2xl mx-auto mb-6 group-hover:bg-hlomo-blue group-hover:text-white transition">
+                                <i class="fas fa-rocket"></i>
+                            </div>
+                            <h3 class="text-xl font-bold mb-4">Early Access</h3>
+                            <p class="text-slate-500 text-sm leading-relaxed">Be among the first to deploy AI-powered logistics to your community ledger.</p>
+                        </div>
+                        <div class="p-8 bg-white rounded-3xl shadow-sm border border-slate-100 group hover:border-hlomo-orange transition">
+                            <div class="w-14 h-14 bg-orange-50 rounded-2xl flex items-center justify-center text-hlomo-orange text-2xl mx-auto mb-6 group-hover:bg-hlomo-orange group-hover:text-white transition">
+                                <i class="fas fa-comment-alt"></i>
+                            </div>
+                            <h3 class="text-xl font-bold mb-4">Direct Input</h3>
+                            <p class="text-slate-500 text-sm leading-relaxed">Shape the evolution of Steward and Harmony with your specific leadership needs.</p>
+                        </div>
+                        <div class="p-8 bg-white rounded-3xl shadow-sm border border-slate-100 group hover:border-hlomo-orange transition">
+                            <div class="w-14 h-14 bg-green-50 rounded-2xl flex items-center justify-center text-green-600 text-2xl mx-auto mb-6 group-hover:bg-green-600 group-hover:text-white transition">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <h3 class="text-xl font-bold mb-4">Sovereign Impact</h3>
+                            <p class="text-slate-500 text-sm leading-relaxed">Prove that AI can enhance human connection without sacrificing data privacy.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="diagnosis" class="py-24 bg-hlomo-blue text-white overflow-hidden">
+            <div class="container mx-auto px-6">
+                <div class="flex flex-col lg:flex-row items-center gap-16">
+                    <div class="flex-1">
+                        <h2 class="text-4xl md:text-5xl font-black mb-8 leading-tight text-white">Is Your Community Leaking Value?</h2>
+                        <p class="text-xl mb-10 text-blue-100 font-medium leading-relaxed">
+                            Noise. Burnout. Signal Burial. Most leaders are drowning in moderation chores. Our private <strong>Logistics Audit</strong> reveals exactly where you are losing your members' attention.
+                        </p>
+                        <ul class="space-y-6 mb-12">
+                            <li class="flex items-center gap-4">
+                                <span class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center text-hlomo-orange"><i class="fas fa-chart-line"></i></span>
+                                <p class="text-blue-100 text-sm font-bold uppercase tracking-widest">Measure Signal-to-Noise Ratio</p>
+                            </li>
+                            <li class="flex items-center gap-4">
+                                <span class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center text-hlomo-orange"><i class="fas fa-clock"></i></span>
+                                <p class="text-blue-100 text-sm font-bold uppercase tracking-widest">Audit Admin Time Loss</p>
+                            </li>
+                        </ul>
+                        <a href="tools/chat-health-check.html" class="inline-block bg-hlomo-orange text-white font-black px-10 py-4 rounded-2xl text-xs uppercase tracking-widest shadow-2xl hover:bg-orange-600 transition">
+                            Launch Logistics Audit
+                        </a>
+                    </div>
+                    <div class="flex-1 bg-white/5 p-10 rounded-[40px] border border-white/10 backdrop-blur-md">
+                        <div class="text-center mb-8">
+                            <div class="text-5xl mb-4">🤙</div>
+                            <h4 class="font-black uppercase tracking-widest text-xs text-blue-200">The Pattern Verdict</h4>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="h-2 bg-white/10 rounded-full w-full overflow-hidden"><div class="bg-hlomo-orange h-full w-[84%]"></div></div>
+                            <div class="h-2 bg-white/10 rounded-full w-full overflow-hidden"><div class="bg-blue-400 h-full w-[42%]"></div></div>
+                            <div class="h-2 bg-white/10 rounded-full w-full overflow-hidden"><div class="bg-green-400 h-full w-[67%]"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="architecture" class="py-24 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-20">
+                    <h2 class="text-4xl font-black text-hlomo-blue mb-4 leading-tight">Separate the Social. <br>Automate the Chores.</h2>
+                    <p class="text-slate-500 font-medium max-w-xl mx-auto italic">Keep the chatter. Secure the signal.</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                    <div class="group bg-slate-50 p-10 rounded-[40px] border-2 border-transparent hover:border-green-500 transition-all">
+                        <div class="w-16 h-16 bg-green-50 rounded-2xl flex items-center justify-center text-green-600 text-3xl mb-8">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <h3 class="text-2xl font-black text-hlomo-blue mb-4">The Lobby</h3>
+                        <p class="text-[10px] font-black text-green-600 uppercase tracking-[0.2em] mb-6">WhatsApp Group</p>
+                        <p class="text-slate-600 leading-relaxed">Where the heart beats. Banter, photos, opinions. We leave this human space alone to grow naturally.</p>
+                    </div>
+
+                    <div class="group bg-hlomo-blue p-10 rounded-[40px] border-2 border-transparent hover:border-hlomo-orange transition-all">
+                        <div class="w-16 h-16 bg-white/10 rounded-2xl flex items-center justify-center text-white text-3xl mb-8">
+                            <i class="fas fa-laptop"></i>
+                        </div>
+                        <h3 class="text-2xl font-black text-white mb-4">The Desk</h3>
+                        <p class="text-[10px] font-black text-blue-300 uppercase tracking-[0.2em] mb-6">Hlomo Command</p>
+                        <p class="text-blue-100 leading-relaxed opacity-80">Secure links for payments, RSVPs, and reports. No noise. No scrolling. Just the facts, always available.</p>
+                        <a href="auth.html" class="mt-8 inline-block text-hlomo-orange font-black text-xs uppercase tracking-widest hover:text-white transition">View Demo Desk &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="archetypes" class="py-24 bg-slate-50">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-black text-hlomo-blue mb-4">Beyond Chatbots. <br>Meet Your <span class="text-hlomo-orange">Residents.</span></h2>
+                    <p class="text-slate-500 max-w-xl mx-auto">We provision specialized AI agents that understand the unique gravity of your group.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+                    <div class="p-8 rounded-3xl bg-white border border-slate-200 shadow-sm">
+                        <div class="text-3xl mb-6">🧶</div>
+                        <h3 class="font-black text-hlomo-blue uppercase text-xs tracking-widest mb-4">The Legends (Alumni)</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">Collapses birthday noise into single digest cards and keeps reunion logistics at the top of the stack.</p>
+                    </div>
+                    <div class="p-8 rounded-3xl bg-white border border-slate-200 shadow-sm">
+                        <div class="text-3xl mb-6">⚖️</div>
+                        <h3 class="font-black text-hlomo-blue uppercase text-xs tracking-widest mb-4">The Bazaar (Business)</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">Offloads commercial advertisements to the Vault so they don't bury the support requests.</p>
+                    </div>
+                    <div class="p-8 rounded-3xl bg-white border border-slate-200 shadow-sm">
+                        <div class="text-3xl mb-6">🛡️</div>
+                        <h3 class="font-black text-hlomo-blue uppercase text-xs tracking-widest mb-4">The Grid (Watch)</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">Pinpoint critical safety alerts in a sea of sentiment heat. Keeping life-saving info visible.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="articles" class="py-24 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="flex justify-between items-end mb-16">
+                    <h2 class="text-4xl font-black text-hlomo-blue">Community <br>Intelligence</h2>
+                    <a href="articles.html" class="text-[10px] font-black uppercase tracking-widest text-hlomo-orange border-b-2 border-hlomo-orange pb-1 hover:text-hlomo-blue hover:border-hlomo-blue transition">The Library</a>
+                </div>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <a href="insights/bicameral-mind.html" class="group bg-slate-50 p-10 rounded-[40px] border border-slate-100 hover:shadow-xl transition">
+                        <h3 class="text-2xl font-black text-hlomo-blue mb-4 group-hover:text-hlomo-orange transition">The Bicameral Mind</h3>
+                        <p class="text-slate-500 text-sm leading-relaxed">Why your community needs two hemispheres: Steward for the logic, and You for the leadership.</p>
+                    </a>
+                    <a href="insights/ancestral-thread.html" class="group bg-slate-50 p-10 rounded-[40px] border border-slate-100 hover:shadow-xl transition">
+                        <h3 class="text-2xl font-black text-hlomo-blue mb-4 group-hover:text-hlomo-orange transition">The Ancestral Thread</h3>
+                        <p class="text-slate-500 text-sm leading-relaxed">What happens when the family chat stutters? Preserving heritage when the humans are in conflict.</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- THE RIGHT TO BE FORGOTTEN - Trust Signal Section -->
+        <section id="sovereign-rights" class="py-24 bg-white border-y border-slate-200">
+            <div class="container mx-auto px-6">
+                <div class="max-w-5xl mx-auto">
+                    <div class="text-center mb-16">
+                        <span class="inline-block py-1 px-3 rounded-full bg-red-50 text-red-600 text-[10px] font-black tracking-[0.3em] uppercase mb-4">
+                            Data Sovereignty
+                        </span>
+                        <h2 class="text-4xl md:text-5xl font-black text-hlomo-blue mb-6">The Right to be Forgotten</h2>
+                        <p class="text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed">
+                            Unlike WhatsApp, Facebook, or Discord, we don't archive your past. 
+                            When you say "delete," we mean <strong class="text-hlomo-blue">incinerate</strong>.
+                        </p>
+                    </div>
+
+                    <!-- Live Network Stats -->
+                    <div class="bg-slate-50 border-2 border-slate-200 rounded-3xl p-10 mb-12">
+                        <div class="flex justify-between items-center mb-8 pb-6 border-b-2 border-slate-200">
+                            <div class="flex items-center gap-3">
+                                <i class="fas fa-shield-halved text-hlomo-blue text-xl"></i>
+                                <h3 class="text-sm font-black uppercase tracking-widest text-slate-900">Hlomo Network Transparency Log</h3>
+                            </div>
+                            <span class="bg-green-100 text-green-700 px-4 py-2 rounded-lg text-[10px] font-black uppercase tracking-wider border border-green-300 flex items-center gap-2">
+                                <span class="inline-block w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+                                Live
+                            </span>
+                        </div>
+
+                        <div class="grid md:grid-cols-3 gap-8 mb-10">
+                            <div class="text-center p-6 bg-white rounded-2xl border border-slate-200">
+                                <div class="text-4xl font-black text-hlomo-blue mb-2" id="estates-deleted">14</div>
+                                <p class="text-xs font-bold uppercase tracking-widest text-slate-400">Estates Closed (24h)</p>
+                            </div>
+                            <div class="text-center p-6 bg-white rounded-2xl border border-slate-200">
+                                <div class="text-4xl font-black text-red-600 mb-2" id="records-incinerated">1,203</div>
+                                <p class="text-xs font-bold uppercase tracking-widest text-slate-400">Records Incinerated</p>
+                            </div>
+                            <div class="text-center p-6 bg-white rounded-2xl border border-slate-200">
+                                <div class="text-4xl font-black text-green-600 mb-2" id="orphans-found">0</div>
+                                <p class="text-xs font-bold uppercase tracking-widest text-slate-400">Orphan Data Found</p>
+                            </div>
+                        </div>
+
+                        <!-- Anonymized Recent Erasures -->
+                        <div id="public-audit-log"></div>
+                    </div>
+
+                    <!-- Trust Statements -->
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div class="bg-hlomo-blue text-white p-10 rounded-3xl">
+                            <div class="text-4xl mb-6">🔥</div>
+                            <h3 class="text-2xl font-black mb-4 text-white">The Incinerator</h3>
+                            <p class="text-blue-100 text-sm leading-relaxed mb-6">
+                                When a community leader closes an Estate, we perform a <strong class="text-white">recursive wipe</strong>. 
+                                Every ledger entry, every member association, every orphan thread—scrubbed from the server.
+                            </p>
+                            <a href="insights/incinerate.html" class="text-hlomo-orange font-bold text-sm flex items-center gap-2 hover:gap-3 transition-all">
+                                Read the Technical Breakdown <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+
+                        <div class="bg-slate-50 border-2 border-slate-200 p-10 rounded-3xl">
+                            <div class="text-4xl mb-6">👻</div>
+                            <h3 class="text-2xl font-black mb-4">The Ghost Protocol</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                                Residents can invoke the <strong class="text-hlomo-blue">Ghost Protocol</strong> to scrub their identity entirely. 
+                                Metadata unlinked. Authentication keys deleted. They don't just "leave the group"—they vanish from the architecture.
+                            </p>
+                            <a href="sovereign-rights.html" class="text-hlomo-orange font-bold text-sm flex items-center gap-2 hover:gap-3 transition-all">
+                                Your Sovereign Rights <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+
+
+    <footer class="bg-hlomo-blue text-white py-20">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row justify-between items-start gap-12">
+                <div class="max-w-md">
+                    <h3 class="text-3xl font-black mb-6 text-white uppercase tracking-tighter">hlomo</h3>
+                    <p class="text-blue-200 text-sm leading-relaxed opacity-70">Infrastructure for resilient, sovereign communities. Built for the leaders of Chapter Three.</p>
+                </div>
+                <div class="w-full lg:w-auto">
+                    <h4 class="text-[10px] font-black uppercase tracking-[0.2em] mb-6 text-hlomo-orange">Join the Pilot</h4>
+                    <div class="flex flex-col sm:flex-row gap-2">
+                        <input type="email" placeholder="email@example.com" class="bg-white/10 border-2 border-white/20 rounded-xl px-6 py-3 text-white outline-none focus:border-hlomo-orange transition w-full sm:w-80">
+                        <button class="bg-hlomo-orange text-white font-black px-8 py-3 rounded-xl uppercase tracking-widest text-[10px] hover:bg-orange-600">Provision</button>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-20 pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between gap-6 text-[10px] font-black uppercase tracking-widest text-blue-300/50">
+                <p>&copy; 2026 Hlomo (Pty) Ltd. Built in Cape Town.</p>
+                <div class="flex gap-8">
+                    <a href="privacy.html" class="hover:text-white transition">Privacy Protocol</a>
+                    <a href="contact.html" class="hover:text-white transition">Contact the Desk</a>
+                    <a href="sovereign-rights.html" class="hover:text-white transition">Sovereign Rights</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://whatsappwebhook-waa46u4oka-uc.a.run.app" class="bro-fab fixed bottom-8 right-8 bg-hlomo-orange text-white px-8 py-4 rounded-full shadow-2xl font-black flex items-center gap-3 border-2 border-white hover:bg-orange-600 z-50 text-xs uppercase tracking-widest">
+        <i class="fas fa-bell text-xl"></i>
+        <span>Speak to Steward</span>
+    </a>
+
+    <script type="module" src="/js/firebase-init.js"></script>
+    <script type="module" src="/js/main.js"></script>
+    <script type="module" src="/js/hlomo-live-chat.js"></script>
+
+    <script type="module" src="/js/main.js"></script>
+
+
+
+</body>
+</html>

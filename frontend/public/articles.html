@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hlomo Library | Insights on Sovereign Community</title>
+    
+    <link rel="icon" type="image/png" href="images/hlomo-favicon.png">
+    
+    <script>
+        !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.async=!0,p.src=s.api_host+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled onFeatureFlags getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures getActiveMatchingSurveys getSurveys".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+        posthog.init('phc_MDkdfVwGGPiGvi5HSlrzY0oxKvkIuqvDFgTOUeCN1Mu',{api_host:'https://us.posthog.com', person_profiles: 'identified_only'})
+    </script>
+    
+        <script src="https://cdn.tailwindcss.com"></script>
+        <!-- Atomic Theming: Synchronous CSS variable injection before body render -->
+        <script>
+            (function() {
+                function getEstateFromURL() {
+                    var path = window.location.pathname.split('/');
+                    return path[1] === 'e' ? path[2] : null;
+                }
+                var estateID = getEstateFromURL();
+                var personaKey = 'bro';
+                var personaVars = {
+                    bro: {primary:'#2F4F4F',accent:'#00FFFF',text:'#FFFFFF',header:'monospace',body:'sans-serif'},
+                    sophie: {primary:'#E6E6FA',accent:'#CFB53B',text:'#333333',header:'serif',body:'sans-serif'},
+                    steward: {primary:'#000080',accent:'#C0C0C0',text:'#FFFFFF',header:'Garamond, serif',body:'serif'}
+                };
+                try {
+                    var stored = localStorage.getItem('resident_alias');
+                    if (stored && personaVars[stored]) personaKey = stored;
+                    if (estateID && localStorage.getItem('estate_' + estateID + '_persona')) {
+                        var estatePersona = localStorage.getItem('estate_' + estateID + '_persona');
+                        if (personaVars[estatePersona]) personaKey = estatePersona;
+                    }
+                } catch(e) {}
+                var vars = personaVars[personaKey] || personaVars['bro'];
+                var css = ':root {'+
+                    '--persona-primary:' + vars.primary + ';'+
+                    '--persona-accent:' + vars.accent + ';'+
+                    '--persona-text:' + vars.text + ';'+
+                    '--persona-header-font:' + vars.header + ';'+
+                    '--persona-body-font:' + vars.body + ';'+
+                '}';
+                var style = document.createElement('style');
+                style.innerHTML = css;
+                document.head.appendChild(style);
+            })();
+        </script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'hlomo-blue': '#1A2B44',
+                        'hlomo-orange': '#F97316',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <!-- Unified Hlomo Stylesheet -->
+    <link rel="stylesheet" href="/css/sovereign-core.css?v=2.9">
+
+</head>
+<body class="bg-gray-50">
+    <script>
+    // Persona-Filter: Insert persona-specific introduction based on estateID
+    (function() {
+        function getEstateFromURL() {
+            var path = window.location.pathname.split('/');
+            return path[1] === 'e' ? path[2] : null;
+        }
+        var estateID = getEstateFromURL();
+        var personaHeaders = {
+            twn: {
+                name: 'Steward',
+                intro: 'The Luxury of No-App',
+                hook: 'We don\'t ask you to download an app for the same reason we don\'t ask you to build your own furniture. We provide a service, not a software chore.'
+            },
+            legends: {
+                name: 'Steward',
+                intro: 'Tactical Zero-Footprint',
+                hook: 'Updates kill momentum. The Legends Desk is ready the second you need it. No login loops, no App Store hurdles.'
+            },
+            civitas: {
+                name: 'The Steward',
+                intro: 'Sovereign Independence',
+                hook: 'If an app can be de-platformed, it isn\'t sovereign. We stay in the browser to stay in control.'
+            }
+        };
+        var persona = personaHeaders[estateID];
+        if (persona) {
+            var container = document.createElement('section');
+            container.className = 'container mx-auto px-6 mb-10 text-center';
+            container.innerHTML = `
+                <div class="mb-2 text-hlomo-orange text-xs font-bold uppercase tracking-widest">${persona.name}\'s Voice</div>
+                <h2 class="text-2xl md:text-4xl font-extrabold text-hlomo-blue mb-3 font-playfair">${persona.intro}</h2>
+                <p class="text-lg text-gray-700 max-w-2xl mx-auto font-medium">${persona.hook}</p>
+            `;
+            var main = document.querySelector('main');
+            if (main) main.insertBefore(container, main.firstChild);
+        }
+    })();
+    </script>
+    <header class="header-main">
+        <div class="container mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="index.html" class="flex items-center">
+                <img src="images/newlogo.png" alt="Hlomo Logo" class="h-10 w-auto mr-3">
+                <span class="text-2xl font-black text-hlomo-blue uppercase tracking-tighter font-playfair">hlomo</span>
+            </a>
+            <nav class="hidden md:flex items-center space-x-8 text-[11px] font-black uppercase tracking-widest text-slate-400">
+                <a href="index.html#diagnosis" class="hover:text-hlomo-orange transition">Diagnosis</a>
+                <a href="index.html#architecture" class="hover:text-hlomo-orange transition">Architecture</a>
+                <a href="index.html#shadow-network" class="hover:text-hlomo-orange transition">Risks</a>
+                <a href="articles.html" class="text-hlomo-orange font-bold transition">Insights</a>
+            </nav>
+            <!-- Navigation actions removed for Sovereign perimeter -->
+        </div>
+    </header>
+
+    <main class="pt-32 pb-24">
+        <section class="container mx-auto px-6 mb-16 text-center">
+            <span class="inline-block py-1 px-3 rounded-full bg-blue-100 text-hlomo-blue text-xs font-bold tracking-widest uppercase mb-6">The Library</span>
+            <h1 class="text-4xl md:text-6xl font-extrabold text-hlomo-blue mb-6 font-playfair">Insights that Punch.</h1>
+            <p class="text-xl text-gray-700 max-w-2xl mx-auto font-medium">
+                Not here to comfort. Here to confront. The uncomfortable truths about digital community, loneliness, and the tools that are failing us.
+            </p>
+        </section>
+
+        <section class="container mx-auto px-6">
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Card: Individual Incineration -->
+                <!-- Card: Master Insight - Hlomo Initiative White Paper -->
+                <a href="../papers/hlomo-initiative-white-paper.md" class="group bg-white rounded-2xl shadow-sm border border-green-200 overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+                    <div class="h-48 bg-gradient-to-br from-green-100 to-blue-100 flex items-center justify-center">
+                        <span class="text-6xl">📄</span>
+                    </div>
+                    <div class="p-8">
+                        <span class="inline-block py-1 px-3 rounded-full bg-green-50 text-green-600 text-xs font-bold tracking-widest uppercase mb-4">Master Insight</span>
+                        <h3 class="text-2xl font-black text-hlomo-blue mb-2 group-hover:text-hlomo-orange transition">The Hlomo Initiative White Paper</h3>
+                        <p class="text-gray-600 text-sm mb-4">Male Social Isolation: The hidden epidemic. Explore the research and solutions for sovereign community resilience.</p>
+                        <span class="inline-block text-hlomo-orange font-bold text-xs mt-2">Read White Paper</span>
+                    </div>
+                </a>
+                <!-- Card: Master Insight - Network Amplifier Case Study -->
+                <a href="../papers/network-amplifier-case-study.pdf" class="group bg-white rounded-2xl shadow-sm border border-pink-200 overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+                    <div class="h-48 bg-gradient-to-br from-pink-100 to-yellow-100 flex items-center justify-center">
+                        <span class="text-6xl">🔗</span>
+                    </div>
+                    <div class="p-8">
+                        <span class="inline-block py-1 px-3 rounded-full bg-pink-50 text-pink-600 text-xs font-bold tracking-widest uppercase mb-4">Master Insight</span>
+                        <h3 class="text-2xl font-black text-hlomo-blue mb-2 group-hover:text-hlomo-orange transition">Network Amplifier Case Study</h3>
+                        <p class="text-gray-600 text-sm mb-4">Female Entrepreneurial Networks: How amplification and trust drive sustainable growth. A case study in sovereign infrastructure.</p>
+                        <span class="inline-block text-hlomo-orange font-bold text-xs mt-2">View Case Study</span>
+                    </div>
+                </a>
+                <a href="insights/ancestral-thread.html" class="group bg-white rounded-2xl shadow-sm border border-blue-200 overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+                    <div class="h-48 bg-gradient-to-br from-blue-100 to-indigo-100 flex items-center justify-center">
+                        <span class="text-6xl">🧵</span>
+                    </div>
+                    <div class="p-8">
+                        <span class="inline-block py-1 px-3 rounded-full bg-blue-50 text-blue-600 text-xs font-bold tracking-widest uppercase mb-4">Family Heritage</span>
+                        <h3 class="text-2xl font-black text-hlomo-blue mb-2 group-hover:text-hlomo-orange transition">The Ancestral Thread</h3>
+                        <p class="text-gray-600 text-sm mb-4">What happens when the family chat stutters? How Steward helps preserve heritage and connection notwithstanding.</p>
+                        <span class="inline-block text-hlomo-orange font-bold text-xs mt-2">View Study</span>
+                    </div>
+                </a>
+                <a href="sovereign-rights.html#individual-incineration" class="group bg-white rounded-2xl shadow-sm border border-red-200 overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+                    <div class="h-48 bg-gradient-to-br from-red-100 to-orange-100 flex items-center justify-center">
+                        <span class="text-6xl">🔥</span>
+                    </div>
+                    <div class="p-8">
+                        <span class="inline-block py-1 px-3 rounded-full bg-red-50 text-red-600 text-xs font-bold tracking-widest uppercase mb-4">Sovereign Deletion</span>
+                        <h3 class="text-2xl font-black text-hlomo-blue mb-2 group-hover:text-hlomo-orange transition">Individual Incineration</h3>
+                        <p class="text-gray-600 text-sm mb-4">Go beyond "leaving the group"—invoke a true sovereign deletion. Learn how your identity and data are incinerated, not archived.</p>
+                        <span class="inline-block text-hlomo-orange font-bold text-xs mt-2">Read the Protocol</span>
+                    </div>
+                </a>
+                <!-- Card: The App-ocalypse -->
+                        <!-- Sovereign Agreement CTA -->
+                        <section class="container mx-auto px-6 mt-20 mb-12">
+                            <div class="bg-hlomo-blue text-white rounded-3xl p-10 text-center">
+                                <h2 class="text-3xl font-bold mb-4">Sovereign Agreement</h2>
+                                <p class="text-lg mb-6">Understand your rights to true deletion and data dignity. Read the full protocol for Individual Incineration and Sovereign Deletion.</p>
+                                <a href="sovereign-rights.html" class="inline-block bg-hlomo-orange text-white px-8 py-3 rounded-full font-bold text-lg hover:bg-orange-600 transition shadow-lg">
+                                    Read Sovereign Rights
+                                </a>
+                            </div>
+                        </section>
+                <a href="insights/app-fatigue.html" class="group bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+                    <div class="h-48 bg-gray-200 relative flex items-center justify-center">
+                        <div class="absolute inset-0 bg-gradient-to-br from-purple-600 to-pink-600 opacity-90"></div>
+                        <div class="relative text-5xl">📱</div>
+                    </div>
+                    <div class="p-8">
+                        <div class="text-xs font-bold text-hlomo-orange uppercase tracking-wider mb-2">Philosophy</div>
+                        <h3 class="text-2xl font-bold text-hlomo-blue mb-3 group-hover:text-hlomo-orange transition">The App-ocalypse</h3>
+                        <p class="text-gray-700 text-sm">I walked away from a decade of loyalty over a 50MB download. Why communities must reject the app-download model.</p>
+                    </div>
+                </a>
+
+                <a href="insights/lonely-10k.html" class="group bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+                    <div class="h-48 bg-gray-200 relative flex items-center justify-center">
+                        <div class="absolute inset-0 bg-gradient-to-br from-gray-800 to-hlomo-blue opacity-90"></div>
+                        <div class="relative text-5xl">🌵</div>
+                    </div>
+                    <div class="p-8">
+                        <div class="text-xs font-bold text-hlomo-orange uppercase tracking-wider mb-2">Strategy</div>
+                        <h3 class="text-2xl font-bold text-hlomo-blue mb-3 group-hover:text-hlomo-orange transition">The Lonely 10k</h3>
+                        <p class="text-gray-700 text-sm">Why aiming for 10,000 fans is a trap, and why you really need 150 residents to build a sovereign future.</p>
+                    </div>
+                </a>
+
+                <a href="insights/incinerate.html" class="group bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+                    <div class="h-48 bg-gray-200 relative flex items-center justify-center">
+                        <div class="absolute inset-0 bg-gradient-to-br from-red-600 to-orange-600 opacity-90"></div>
+                        <div class="relative text-5xl">🔥</div>
+                    </div>
+                    <div class="p-8">
+                        <div class="text-xs font-bold text-hlomo-orange uppercase tracking-wider mb-2">Data Sovereignty</div>
+                        <h3 class="text-2xl font-bold text-hlomo-blue mb-3 group-hover:text-hlomo-orange transition">The Ghost in the Machine</h3>
+                        <p class="text-gray-700 text-sm">Why "Delete" is merely a suggestion on modern platforms, and how the Incinerator gives you true data sovereignty.</p>
+                    </div>
+                </a>
+
+                <a href="insights/ghost-protocol.html" class="group bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+    <div class="h-48 bg-gray-200 relative flex items-center justify-center">
+        <div class="absolute inset-0 bg-gradient-to-br from-gray-700 to-gray-900 opacity-90"></div>
+        <div class="relative text-5xl">👻</div>
+    </div>
+    <div class="p-8">
+        <div class="text-xs font-bold text-hlomo-orange uppercase tracking-wider mb-2">Data Ethics</div>
+        <h3 class="text-2xl font-bold text-hlomo-blue mb-3 group-hover:text-hlomo-orange transition">The Ghost Protocol</h3>
+        <p class="text-gray-700 text-sm">Why the ability to delete your data is the ultimate luxury, and how Hlomo handles the 'Right to be Forgotten' differently from Big Tech.</p>
+    </div>
+</a>
+<a href="insights/ancestral-thread.html" class="group bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+    <div class="h-48 bg-gray-200 relative flex items-center justify-center">
+        <div class="absolute inset-0 bg-gradient-to-br from-hlomo-blue to-slate-900 opacity-90"></div>
+        <div class="relative text-5xl">🧵</div>
+    </div>
+    <div class="p-8">
+        <div class="text-xs font-bold text-hlomo-orange uppercase tracking-wider mb-2">Family Heritage</div>
+        <h3 class="text-2xl font-bold text-hlomo-blue mb-3 group-hover:text-hlomo-orange transition">The Ancestral Thread</h3>
+        <p class="text-gray-700 text-sm">What happens when the family chat stutters? How Steward helps preserve heritage and connection notwithstanding.</p>
+    </div>
+</a>
+<a href="insights/super-connector.html" class="group bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+    <div class="h-48 bg-gray-200 relative flex items-center justify-center">
+        <div class="absolute inset-0 bg-gradient-to-br from-yellow-500 to-orange-600 opacity-90"></div>
+        <div class="relative text-5xl">☸️</div>
+    </div>
+    <div class="p-8">
+        <div class="text-xs font-bold text-hlomo-orange uppercase tracking-wider mb-2">Sustainability</div>
+        <h3 class="text-2xl font-bold text-hlomo-blue mb-3 group-hover:text-hlomo-orange transition">The Myth of the Super-Connector</h3>
+        <p class="text-gray-700 text-sm">Why "Hub and Spoke" communities fail when the leader sleeps, and how to build decentralized infrastructure.</p>
+    </div>
+</a>
+<a href="insights/alphabetical-trap.html" class="group bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+    <div class="h-48 bg-gray-200 relative flex items-center justify-center">
+        <div class="absolute inset-0 bg-gradient-to-br from-blue-800 to-indigo-900 opacity-90"></div>
+        <div class="relative text-5xl">🔤</div>
+    </div>
+    <div class="p-8">
+        <div class="text-xs font-bold text-hlomo-orange uppercase tracking-wider mb-2">Data Strategy</div>
+        <h3 class="text-2xl font-bold text-hlomo-blue mb-3 group-hover:text-hlomo-orange transition">The Alphabetical Trap</h3>
+        <p class="text-gray-700 text-sm">Why your phone book is a graveyard of context, and why organizing people by spelling (A-Z) is killing your network.</p>
+    </div>
+</a>
+<a href="insights/whatsapp-fail.html" class="group bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+    <div class="h-48 bg-gray-200 relative flex items-center justify-center">
+        <div class="absolute inset-0 bg-gradient-to-br from-green-500 to-green-700 opacity-90"></div>
+        <div class="relative text-5xl">📱</div>
+    </div>
+    <div class="p-8">
+        <div class="text-xs font-bold text-hlomo-orange uppercase tracking-wider mb-2">The Tech Trap</div>
+        <h3 class="text-2xl font-bold text-hlomo-blue mb-3 group-hover:text-hlomo-orange transition">Why Your WhatsApp Group Is Failing</h3>
+        <p class="text-gray-700 text-sm">You have 47 unread messages and zero real connection. Why group chats fail at community management.</p>
+    </div>
+</a>
+<a href="insights/schools-paralyzed.html" class="group bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+    <div class="h-48 bg-gray-200 relative flex items-center justify-center">
+        <div class="absolute inset-0 bg-gradient-to-br from-red-600 to-red-800 opacity-90"></div>
+        <div class="relative text-5xl">🏫</div>
+    </div>
+    <div class="p-8">
+        <div class="text-xs font-bold text-hlomo-orange uppercase tracking-wider mb-2">Compliance Crisis</div>
+        <h3 class="text-2xl font-bold text-hlomo-blue mb-3 group-hover:text-hlomo-orange transition">Why Schools Are Paralyzed</h3>
+        <p class="text-gray-700 text-sm">The WhatsApp compliance crisis in education, and why the solution starts with alumni, not students.</p>
+    </div>
+</a>
+                <a href="insights/shape-of-water.html" class="group bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+                    <div class="h-48 bg-gray-200 relative flex items-center justify-center">
+                        <div class="absolute inset-0 bg-gradient-to-br from-blue-400 to-blue-600 opacity-90"></div>
+                        <div class="relative text-5xl">💧</div>
+                    </div>
+                    <div class="p-8">
+                        <div class="text-xs font-bold text-hlomo-orange uppercase tracking-wider mb-2">Framework</div>
+                        <h3 class="text-2xl font-bold text-hlomo-blue mb-3 group-hover:text-hlomo-orange transition">The Shape of Water</h3>
+                        <p class="text-gray-700 text-sm">A field guide to the 5 archetypes of community. Stop treating your Alumni Network like a Bazaar.</p>
+                    </div>
+                </a>
+
+                <a href="insights/shadow-network.html" class="group bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+                    <div class="h-48 bg-gray-200 relative flex items-center justify-center">
+                        <div class="absolute inset-0 bg-gradient-to-br from-red-900 to-gray-900 opacity-90"></div>
+                        <div class="relative text-5xl">🕵️‍♂️</div>
+                    </div>
+                    <div class="p-8">
+                        <div class="text-xs font-bold text-hlomo-orange uppercase tracking-wider mb-2">Compliance</div>
+                        <h3 class="text-2xl font-bold text-hlomo-blue mb-3 group-hover:text-hlomo-orange transition">The Shadow Network</h3>
+                        <p class="text-gray-700 text-sm">You have a data leak in your pocket. How to audit the unofficial groups running your organization.</p>
+                    </div>
+                </a>
+
+                <a href="insights/noise-capitalism.html" class="group bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+                    <div class="h-48 bg-gray-200 relative flex items-center justify-center">
+                        <div class="absolute inset-0 bg-gradient-to-br from-orange-400 to-red-500 opacity-90"></div>
+                        <div class="relative text-5xl">📢</div>
+                    </div>
+                    <div class="p-8">
+                        <div class="text-xs font-bold text-hlomo-orange uppercase tracking-wider mb-2">Philosophy</div>
+                        <h3 class="text-2xl font-bold text-hlomo-blue mb-3 group-hover:text-hlomo-orange transition">Escaping Noise Capitalism</h3>
+                        <p class="text-gray-700 text-sm">Why Facebook and LinkedIn are designed to keep you distracted, and how to reclaim your signal.</p>
+                    </div>
+                </a>
+
+                <a href="insights/community-dna.html" class="group bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+                    <div class="h-48 bg-gray-200 relative flex items-center justify-center">
+                        <div class="absolute inset-0 bg-gradient-to-br from-green-600 to-teal-700 opacity-90"></div>
+                        <div class="relative text-5xl">🧬</div>
+                    </div>
+                    <div class="p-8">
+                        <div class="text-xs font-bold text-hlomo-orange uppercase tracking-wider mb-2">Science</div>
+                        <h3 class="text-2xl font-bold text-hlomo-blue mb-3 group-hover:text-hlomo-orange transition">Mapping Community DNA</h3>
+                        <p class="text-gray-700 text-sm">Before you build a tool, understand the organism. The biological approach to community management.</p>
+                    </div>
+                </a>
+
+                <a href="insights/bicameral-mind.html" class="group bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+                    <div class="h-48 bg-gray-200 relative flex items-center justify-center">
+                        <div class="absolute inset-0 bg-gradient-to-br from-purple-600 to-indigo-800 opacity-90"></div>
+                        <div class="relative text-5xl">🧠</div>
+                    </div>
+                    <div class="p-8">
+                        <div class="text-xs font-bold text-hlomo-orange uppercase tracking-wider mb-2">Technology</div>
+                        <h3 class="text-2xl font-bold text-hlomo-blue mb-3 group-hover:text-hlomo-orange transition">The Bicameral Mind</h3>
+                        <p class="text-gray-700 text-sm">How AI and Humans will co-govern the next generation of sovereign networks.</p>
+                    </div>
+                </a>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer and FAB neutralized for Sovereign perimeter on estate subroutes -->
+    <footer class="bg-hlomo-blue text-white py-12 border-t border-white/10">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="w-full md:w-auto flex-1 max-w-md">
+                    <h3 class="font-bold text-lg mb-2 text-white">Sovereign Perimeter</h3>
+                    <div class="flex gap-2">
+                        <span class="inline-block px-6 py-3 bg-slate-800 text-slate-200 font-bold rounded-xl border border-slate-300 cursor-not-allowed">No Public Signup</span>
+                    </div>
+                </div>
+                <div class="flex gap-6 text-sm font-medium text-gray-300">
+                    <a href="privacy.html" class="hover:text-white transition">Privacy</a>
+                    <a href="terms.html" class="hover:text-white transition">Terms</a>
+                    <a href="contact.html" class="hover:text-white transition">Contact</a>
+                </div>
+            </div>
+            <div class="text-center text-xs text-gray-500 mt-8">
+                &copy; 2026 Hlomo (Pty) Ltd. Built in Cape Town.
+                <span class="mx-2">|</span>
+                <a href="sovereign-rights.html" class="hover:text-hlomo-orange transition">Sovereign Rights</a>
+            </div>
+        </div>
+    </footer>
+    <!-- FAB removed for estate subroutes -->
+
+        <script type="module" src="js/firebase-init.js"></script>
+        <script type="module" src="js/main.js?v=1.0.1"></script>
+        <script>
+        // Deep Estate Routing: Apply persona theme for /e/:estateID/articles
+        (async function() {
+            const path = window.location.pathname;
+            const match = path.match(/^\/e\/([^\/]+)\/articles/);
+            if (match) {
+                const estateID = match[1];
+                try {
+                    const { db } = await import('./js/firebase-init.js');
+                    const { doc, getDoc } = await import('https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js');
+                    const docRef = doc(db, 'estates', estateID);
+                    const docSnap = await getDoc(docRef);
+                    if (docSnap.exists()) {
+                        const personaConfig = docSnap.data().personaConfig || docSnap.data();
+                        if (window.applyPersonaTheme) {
+                            applyPersonaTheme(estateID, personaConfig);
+                        }
+                    }
+                } catch (err) {
+                    console.error('Deep Estate Routing error:', err);
+                }
+            }
+        })();
+        </script>
+    <script src="js/hlomo-live-chat.js"></script>
+
+</body>
+</html>

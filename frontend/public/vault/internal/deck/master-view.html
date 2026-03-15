@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hlomo Deck | Master View</title>
+  <link rel="icon" type="image/png" href="/images/newlogo.png">
+  <link rel="stylesheet" href="/css/sovereign-core.css?v=2.9">
+  <link rel="stylesheet" href="base-slide.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html, body { height: 100%; }
+    .slide-wrapper { min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+    .hidden-notes { display: none; }
+    .presenter-mode .hidden-notes { display: block !important; position: fixed; bottom: 0; left: 0; right: 0; background: #fff; color: #1A2B44; z-index: 1000; padding: 2rem; font-size: 1.1rem; border-top: 3px solid #F97316; }
+    .presenter-mode .slide-wrapper { filter: blur(2px) grayscale(0.5); }
+    .fullscreen { position: fixed !important; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 9999; background: #fff; overflow: auto; }
+    .slide-nav { position: fixed; top: 1rem; right: 1rem; z-index: 2000; }
+    .slide-nav button { background: #F97316; color: #fff; border: none; border-radius: 0.5rem; padding: 0.5rem 1rem; margin-left: 0.5rem; font-weight: bold; cursor: pointer; }
+  </style>
+</head>
+<body class="bg-white">
+  <div id="deck-root"></div>
+  <div class="slide-nav">
+    <button id="prev-slide">&#8592; Prev</button>
+    <button id="next-slide">Next &#8594;</button>
+    <button id="fullscreen-toggle">Full Screen</button>
+    <button id="presenter-toggle" title="Show Speaker Notes (Alt+P)">Presenter</button>
+  </div>
+  <div id="presenter-notes" class="hidden-notes"></div>
+  <script>
+    // Slide HTML imports (manually inlined for asset lock)
+    const slides = [
+      // Slide 2
+      `<!-- Slide 2 -->\
+      ${`<iframe src="slide-02.html" class="w-full h-[90vh] border-0 bg-white" style="min-height:90vh;"></iframe>`}`,
+      // Slide 4
+      `<!-- Slide 4 -->\
+      ${`<iframe src="slide-04.html" class="w-full h-[90vh] border-0 bg-white" style="min-height:90vh;"></iframe>`}`,
+      // Slide 5
+      `<!-- Slide 5 -->\
+      ${`<iframe src="slide-05.html" class="w-full h-[90vh] border-0 bg-white" style="min-height:90vh;"></iframe>`}`,
+      // Slide 6
+      `<!-- Slide 6 -->\
+      ${`<iframe src="slide-06.html" class="w-full h-[90vh] border-0 bg-white" style="min-height:90vh;"></iframe>`}`,
+      // Slide 7
+      `<!-- Slide 7 -->\
+      ${`<iframe src="slide-07.html" class="w-full h-[90vh] border-0 bg-white" style="min-height:90vh;"></iframe>`}`,
+      // Slide 8
+      `<!-- Slide 8 -->\
+      ${`<iframe src="slide-08.html" class="w-full h-[90vh] border-0 bg-white" style="min-height:90vh;"></iframe>`}`,
+      // Slide 9
+      `<!-- Slide 9 -->\
+      ${`<iframe src="slide-09.html" class="w-full h-[90vh] border-0 bg-white" style="min-height:90vh;"></iframe>`}`,
+      // Slide 10
+      `<!-- Slide 10 -->\
+      ${`<iframe src="slide-10.html" class="w-full h-[90vh] border-0 bg-white" style="min-height:90vh;"></iframe>`}`,
+      // Slide 11
+      `<!-- Slide 11 -->\
+      ${`<iframe src="slide-11.html" class="w-full h-[90vh] border-0 bg-white" style="min-height:90vh;"></iframe>`}`
+    ];
+    const notes = [
+      // Speaker notes for each slide (placeholder, can be filled per slide)
+      'Speaker Notes: Slide 2',
+      'Speaker Notes: Slide 4',
+      'Speaker Notes: Slide 5',
+      'Speaker Notes: Slide 6',
+      'Speaker Notes: Slide 7',
+      'Speaker Notes: Slide 8',
+      'Speaker Notes: Slide 10',
+      'Speaker Notes: Slide 11'
+    ];
+    let current = 0;
+    const deckRoot = document.getElementById('deck-root');
+    const presenterNotes = document.getElementById('presenter-notes');
+    function renderSlide(idx) {
+      deckRoot.innerHTML = `<div class='slide-wrapper'>${slides[idx]}</div>`;
+      presenterNotes.innerHTML = notes[idx] || '';
+    }
+    renderSlide(current);
+    document.getElementById('prev-slide').onclick = () => {
+      if (current > 0) { current--; renderSlide(current); }
+    };
+    document.getElementById('next-slide').onclick = () => {
+      if (current < slides.length - 1) { current++; renderSlide(current); }
+    };
+    document.getElementById('fullscreen-toggle').onclick = () => {
+      document.body.classList.toggle('fullscreen');
+    };
+    function togglePresenter() {
+      document.body.classList.toggle('presenter-mode');
+      presenterNotes.classList.toggle('hidden-notes');
+    }
+    document.getElementById('presenter-toggle').onclick = togglePresenter;
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { document.getElementById('next-slide').click(); }
+      if (e.key === 'ArrowLeft') { document.getElementById('prev-slide').click(); }
+      if (e.altKey && e.key.toLowerCase() === 'p') { togglePresenter(); }
+      if (e.key === 'f') { document.getElementById('fullscreen-toggle').click(); }
+    });
+  </script>
+</body>
+</html>

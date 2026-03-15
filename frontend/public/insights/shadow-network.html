@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Shadow Network | Hlomo Insights</title>
+    <meta name="description" content="You have a data leak in your pocket. Why your organization's 'Shadow Network' on WhatsApp is your biggest liability.">
+    
+    <link rel="icon" type="image/png" href="../images/hlomo-favicon.png">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'hlomo-blue': '#1A2B44',
+                        'hlomo-orange': '#F97316',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        body { font-family: 'Inter', sans-serif; color: #1F2937; background-color: #F9FAFB; }
+        
+        /* NUCLEAR CONTRAST OVERRIDES */
+        p, li, span, div { color: #374151; } 
+        h1, h2, h3, h4, h5, h6 { color: #1A2B44 !important; } 
+        
+        /* Typography for Article */
+        .prose p { margin-bottom: 1.5em; line-height: 1.8; font-size: 1.125rem; }
+        .prose h2 { margin-top: 2em; margin-bottom: 1em; font-family: 'Playfair Display', serif; }
+        .prose ul { margin-bottom: 1.5em; list-style-type: none; padding-left: 0; }
+        .prose li { margin-bottom: 0.8em; padding-left: 1.5em; position: relative; }
+        .prose li::before { content: "⚠️"; position: absolute; left: 0; }
+        
+        /* Dark Footer Overrides */
+        .bg-hlomo-blue p, .bg-hlomo-blue a, .bg-hlomo-blue span { color: #E5E7EB !important; }
+
+        /* Steward Animation */
+        .bro-fab { animation: float 3s ease-in-out infinite; }
+        @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-10px); } 100% { transform: translateY(0px); } }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+    <header class="bg-white/95 backdrop-blur-md fixed top-0 left-0 right-0 z-50 shadow-sm border-b border-gray-200">
+        <div class="container mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="../index.html" class="flex items-center">
+                <img src="/images/newlogo.png" alt="Hlomo Logo" class="h-10 w-auto mr-3">
+                <span class="text-2xl font-bold text-hlomo-blue">hlomo</span>
+            </a>
+            <nav class="hidden md:flex items-center space-x-6 text-sm font-bold">
+                <a href="../articles.html" class="text-gray-500 hover:text-hlomo-orange transition flex items-center gap-2">
+                    <i class="fas fa-arrow-left"></i> Back to Library
+                </a>
+            </nav>
+            <div class="hidden md:flex items-center space-x-4">
+                <a href="../admin.html" class="text-hlomo-blue font-bold hover:text-hlomo-orange transition">Log In</a>
+                <a href="../tools/chat-health-check.html" class="bg-hlomo-blue text-white px-5 py-2 rounded-full font-bold hover:bg-gray-800 transition">Try Steward</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="pt-32 pb-24">
+        <article class="container mx-auto px-6 max-w-3xl">
+            
+            <div class="text-center mb-12">
+                <span class="inline-block py-1 px-3 rounded-full bg-red-100 text-red-600 text-xs font-bold tracking-widest uppercase mb-4">Compliance Risk</span>
+                <h1 class="text-4xl md:text-6xl font-extrabold text-hlomo-blue mb-6 font-playfair leading-tight">
+                    The Shadow Network is Your Liability
+                </h1>
+                <div class="flex justify-center items-center gap-4 text-sm text-gray-500 font-medium">
+                    <span>By Monty</span>
+                    <span>•</span>
+                    <span>5 min read</span>
+                </div>
+            </div>
+
+            <div class="prose prose-lg max-w-none text-gray-700 bg-white p-8 md:p-12 rounded-2xl shadow-sm border border-gray-100">
+                
+                <p class="text-xl font-bold text-hlomo-blue leading-relaxed mb-8">
+                    Every organization has two Org Charts. The one HR printed out, and the one that actually gets the work done. The second one runs on WhatsApp, and it is a ticking time bomb.
+                </p>
+
+                <h2 class="text-3xl font-bold text-hlomo-blue">The Invisible Org Chart</h2>
+                <p>
+                    Walk into any hospital, construction site, or school in South Africa. Ask the manager how they coordinate a crisis.
+                </p>
+                <p>
+                    They won't say "Microsoft Teams." They won't say "Slack."<br>
+                    They will pull out their phone and show you a WhatsApp group named <em>"Ops Alpha,"</em> <em>"Grade 4 Parents,"</em> or <em>"Security Response."</em>
+                </p>
+                <p>
+                    This is the <strong>Shadow Network</strong>. It is efficient. It is fast. And it is entirely un-auditable.
+                </p>
+
+                <h2 class="text-3xl font-bold text-hlomo-blue">The Three Risks</h2>
+                
+                <div class="bg-red-50 border-l-4 border-red-500 p-6 my-8 rounded-r-lg">
+                    <ul>
+                        <li><strong>Data Leakage:</strong> When an employee leaves, they are removed from Slack by IT. But they stay in the WhatsApp group. They keep the client list. They keep the photos.</li>
+                        <li><strong>POPIA Violation:</strong> Adding a client to a group without consent exposes their phone number to everyone else in that group. That is a privacy breach.</li>
+                        <li><strong>Bullying & Reputation:</strong> Unmoderated chats are a breeding ground for toxic behavior. Without an "Admin Record," HR cannot investigate.</li>
+                    </ul>
+                </div>
+
+                <h2 class="text-3xl font-bold text-hlomo-blue">You Can't Ban It</h2>
+                <p>
+                    Many CIOs try to ban WhatsApp. "Use the official app!" they demand.
+                </p>
+                <p>
+                    It never works. Shadow IT wins because it follows the path of least resistance. People use WhatsApp because it is low-data, works on cheap phones, and everyone already knows how to use it.
+                </p>
+                <p class="font-bold text-hlomo-orange">If you ban the tool, you blind yourself to the behavior.</p>
+
+                <h2 class="text-3xl font-bold text-hlomo-blue">The Solution: The Airlock</h2>
+                <p>
+                    We built Hlomo to solve the "Shadow Network" problem without killing the utility of chat.
+                </p>
+                <p>
+                    We call it the <strong>Airlock Strategy</strong>.
+                </p>
+                <p>
+                    Instead of putting sensitive data (PDFs, invoices, client details) directly into the chat, the Admin puts them in the <strong>Hlomo Desk</strong> (a secure, sovereign vault).
+                </p>
+                <p>
+                    <strong>Steward (our concierge)</strong> then drops a secure, expiring link into the WhatsApp group.
+                </p>
+                <p>
+                    The chatter stays in the Lobby. The data stays in the Safe. You get the speed of WhatsApp with the compliance of a bank.
+                </p>
+
+                <div class="mt-12 p-8 bg-gray-900 rounded-xl text-center shadow-lg">
+                    <h3 class="text-2xl font-bold text-white mb-4">How big is your Shadow Network?</h3>
+                    <p class="mb-6 text-gray-300">Most executives underestimate their unofficial groups by 80%. Run our Shadow Audit to see your true exposure.</p>
+                    <a href="../shadow-audit.html" class="inline-block bg-hlomo-orange text-white font-bold px-8 py-3 rounded-lg hover:bg-orange-600 transition shadow-lg transform hover:-translate-y-1">
+                        Start Risk Audit
+                    </a>
+                </div>
+
+                <div id="share-buttons"></div>
+
+            </div>
+        </article>
+    </main>
+
+    <footer class="bg-hlomo-blue text-white py-12 border-t border-white/10">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="w-full md:w-auto flex-1 max-w-md">
+                    <h3 class="font-bold text-lg mb-2 text-white">Join the Pilot</h3>
+                    <div class="flex gap-2">
+                        <input type="email" id="pilot-email" placeholder="Email Address" class="flex-1 px-4 py-2 rounded text-gray-900 border-none bg-white">
+                        <button id="pilot-register-btn" class="bg-hlomo-orange text-white px-6 py-2 rounded font-bold hover:bg-orange-600">Join</button>
+                    </div>
+                </div>
+                
+                <div class="flex gap-6 text-sm font-medium text-gray-300">
+                    <a href="../privacy.html" class="hover:text-white transition">Privacy</a>
+                    <a href="../contact.html" class="hover:text-white transition">Contact</a>
+                </div>
+            </div>
+            <div class="text-center text-xs text-gray-500 mt-8">
+                &copy; 2026 Hlomo (Pty) Ltd. Built in Cape Town.
+            </div>
+        </div>
+    </footer>
+
+    <a href="../tools/chat-health-check.html" target="_blank" class="bro-fab bg-hlomo-orange text-white px-6 py-4 rounded-full shadow-2xl font-bold flex items-center gap-3 border-2 border-white hover:bg-orange-600" style="color: white !important;">
+        <i class="fas fa-bell text-2xl"></i>
+        <div class="text-left leading-tight">
+            <div class="text-xs uppercase opacity-80">AI Assistant</div>
+            <div>Chat with Steward</div>
+        </div>
+    </a>
+
+    <script type="module" src="../js/firebase-init.js"></script>
+    <script type="module" src="../js/main.js"></script>
+    <script src="../js/hlomo-live-chat.js"></script>
+    <script src="../js/article-share.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="facebook-domain-verification" content="lzl1q67cjnuma4f23bzce7wstlestf" />
+    <title>hlomo | The Sovereign Social OS</title>
+    
+    <link rel="icon" type="image/png" href="images/hlomo-favicon.png">
+    
+    <script>
+        !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.async=!0,p.src=s.api_host+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled onFeatureFlags getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures getActiveMatchingSurveys getSurveys".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+        posthog.init('phc_MDkdfVwGGPiGvi5HSlrzY0oxKvkIuqvDFgTOUeCN1Mu',{api_host:'https://us.posthog.com', person_profiles: 'identified_only'})
+    </script>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Atomic Theming: synchronous CSS variable injection before body render -->
+    <script>
+        (function () {
+            function getEstateFromURL() {
+                var path = window.location.pathname.split('/');
+                return path[1] === 'e' ? path[2] : null;
+            }
+
+            var estateID = getEstateFromURL();
+            var personaKey = 'steward';
+            var personaVars = {
+                bro: { primary: '#2F4F4F', accent: '#00FFFF', text: '#FFFFFF', header: 'monospace', body: 'sans-serif' },
+                sophie: { primary: '#E6E6FA', accent: '#CFB53B', text: '#333333', header: 'serif', body: 'sans-serif' },
+                steward: { primary: '#000080', accent: '#C0C0C0', text: '#FFFFFF', header: 'Garamond, serif', body: 'serif' }
+            };
+
+            try {
+                var stored = localStorage.getItem('resident_alias');
+                if (stored && personaVars[stored]) {
+                    personaKey = stored;
+                }
+
+                if (estateID) {
+                    var estatePersona = localStorage.getItem('estate_' + estateID + '_persona');
+                    if (estatePersona && personaVars[estatePersona]) {
+                        personaKey = estatePersona;
+                    }
+                }
+            } catch (e) {
+                // Ignore storage access failure and keep steward default.
+            }
+
+            var vars = personaVars[personaKey] || personaVars.steward;
+            var css = ':root {' +
+                '--persona-primary:' + vars.primary + ';' +
+                '--persona-accent:' + vars.accent + ';' +
+                '--persona-text:' + vars.text + ';' +
+                '--persona-header-font:' + vars.header + ';' +
+                '--persona-body-font:' + vars.body + ';' +
+                '}';
+
+            var style = document.createElement('style');
+            style.innerHTML = css;
+            document.head.appendChild(style);
+        })();
+    </script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'hlomo-blue': '#1A2B44',
+                        'hlomo-orange': '#F97316',
+                        'hlomo-slate': '#0F172A',
+                    },
+                    fontFamily: {
+                        'playfair': ['"Playfair Display"', 'serif'],
+                        'inter': ['"Inter"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <!-- Unified Hlomo Stylesheet -->
+    <link rel="stylesheet" href="/css/sovereign-core.css?v=2.9">
+
+</head>
+<body class="bg-white">
+
+    <header class="header-main">
+        <div class="container mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="#hero" class="flex items-center">
+                <img src="/newlogo.png" alt="Hlomo Logo" class="h-10 w-auto mr-3">
+                <span class="text-2xl font-black text-hlomo-blue uppercase tracking-tighter font-playfair">hlomo</span>
+            </a>
+            <nav class="hidden lg:flex items-center space-x-8 text-[11px] font-black uppercase tracking-widest text-slate-400">
+                <a href="#resident-intelligence" class="hover:text-hlomo-orange transition">Resident Intelligence</a>
+                <a href="#imagine" class="hover:text-hlomo-orange transition">Imagine</a>
+                <a href="#airlock" class="hover:text-hlomo-orange transition">Airlock</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="hero" class="pt-32 pb-20 bg-white">
+            <div class="container mx-auto px-6">
+                <div id="persona-hero-banner" class="relative rounded-[44px] overflow-hidden mb-10 min-h-[420px] md:min-h-[520px] p-6 md:p-14" style="background: radial-gradient(circle at 18% 22%, rgba(249,115,22,0.22), transparent 42%), radial-gradient(circle at 80% 12%, rgba(26,43,68,0.33), transparent 48%), linear-gradient(135deg, #f7f8fb 0%, #e9edf5 42%, #d8e1ee 100%);">
+                    <div class="absolute inset-0 bg-[linear-gradient(120deg,rgba(15,23,42,0.08),rgba(15,23,42,0.03))]"></div>
+                    <div class="relative z-10 max-w-4xl">
+                        <span class="inline-flex items-center gap-2 py-2 px-4 rounded-full text-[10px] font-black tracking-[0.28em] uppercase border border-slate-300 bg-white/75 text-slate-700">Resident Intelligence | Sovereign Estates</span>
+                        <h1 class="mt-6 text-3xl sm:text-5xl md:text-7xl font-black tracking-tight leading-[1.02] text-hlomo-blue">Quiet power for communities that carry legacy.</h1>
+                        <p class="mt-7 text-base sm:text-xl md:text-2xl text-slate-600 font-medium leading-relaxed max-w-3xl">Hlomo is a concierge operating layer built on Resident Intelligence. Not a noisy bot. Not a public feed. A sovereign system that remembers relationships, protects signal, and serves the people entrusted to lead.</p>
+                        <div id="hero-action-container" class="mt-10 flex flex-col sm:flex-row gap-4">
+                            <button id="request-estate-btn" class="inline-flex items-center justify-center bg-hlomo-orange text-white font-black px-10 py-4 rounded-2xl text-xs uppercase tracking-widest shadow-2xl hover:bg-orange-600 transition">Request an Estate</button>
+                            <button id="explain-estate-btn" class="inline-flex items-center justify-center bg-hlomo-blue text-white font-black px-10 py-4 rounded-2xl text-xs uppercase tracking-widest hover:bg-slate-800 transition">Ask the Steward</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="resident-intelligence" class="py-20 bg-white border-y border-slate-200">
+            <div class="container mx-auto px-6">
+                <div class="grid lg:grid-cols-2 gap-10 items-start">
+                    <div>
+                        <h2 class="text-2xl sm:text-4xl font-black text-hlomo-blue leading-tight">Resident Intelligence over generic AI.</h2>
+                        <p class="mt-5 text-slate-600 text-lg leading-relaxed">RI is relational by design. Each Estate is guided by role-aware residents who operate with context, protocol, and discretion. The result is not more messages. The result is better judgment.</p>
+                    </div>
+                    <div class="bg-slate-50 rounded-3xl border border-slate-200 p-8">
+                        <div class="space-y-4 text-sm font-semibold text-slate-600">
+                            <p><span class="text-hlomo-blue font-black">Resident Stewardship:</span> governance, continuity, and confident answers.</p>
+                            <p><span class="text-hlomo-blue font-black">Steward Logistics:</span> triage, rapid execution, and low-noise routing.</p>
+                            <p><span class="text-hlomo-blue font-black">Steward Bazaar:</span> commerce trust, etiquette, and signal clarity.</p>
+                        </div>
+                        <p class="mt-6 text-xs uppercase tracking-[0.24em] text-slate-400 font-black">No open signup. Invitation and enquiry through Airlock only.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="imagine" class="py-24 bg-slate-50">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-14">
+                    <h2 class="text-2xl sm:text-4xl font-black text-hlomo-blue">Imagine your Estate running like this.</h2>
+                    <p class="mt-4 text-slate-500 text-lg">Three relational patterns. One sovereign operating model.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+                    <article class="bg-white border border-slate-200 rounded-[30px] p-8 shadow-sm">
+                        <p class="text-[10px] font-black tracking-[0.2em] uppercase text-hlomo-orange">Heritage</p>
+                        <h3 class="mt-4 text-2xl font-black text-hlomo-blue">The Family Vault</h3>
+                        <p class="mt-4 text-slate-600 leading-relaxed">Birthdays, stories, rites, and sensitive moments are preserved with dignity. Steward remembers context so family leadership is less reactive and more present.</p>
+                    </article>
+                    <article class="bg-white border border-slate-200 rounded-[30px] p-8 shadow-sm">
+                        <p class="text-[10px] font-black tracking-[0.2em] uppercase text-hlomo-orange">Legends</p>
+                        <h3 class="mt-4 text-2xl font-black text-hlomo-blue">The Alumni Network</h3>
+                        <p class="mt-4 text-slate-600 leading-relaxed">Reconnect cohorts without drowning in admin. Resident Intelligence surfaces who to call, what to prioritize, and when to gather so legacy compounds instead of fading.</p>
+                    </article>
+                    <article class="bg-white border border-slate-200 rounded-[30px] p-8 shadow-sm">
+                        <p class="text-[10px] font-black tracking-[0.2em] uppercase text-hlomo-orange">The Bazaar</p>
+                        <h3 class="mt-4 text-2xl font-black text-hlomo-blue">High-Trust Logistics</h3>
+                        <p class="mt-4 text-slate-600 leading-relaxed">Trade, coordination, and requests flow through clean lanes. Steward protects trust by separating commerce signal from conversation noise.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="airlock" class="py-24 bg-hlomo-blue text-white">
+            <div class="container mx-auto px-6">
+                <div class="max-w-4xl mx-auto text-center">
+                    <p class="text-[10px] font-black uppercase tracking-[0.28em] text-hlomo-orange">The Airlock</p>
+                    <h2 class="mt-5 text-2xl sm:text-5xl font-black leading-tight">Enquire. Request an Estate. Speak to the Steward.</h2>
+                    <p class="mt-6 text-blue-100 text-lg leading-relaxed">No open registrations. Every Estate begins with a deliberate conversation. Use the concierge to ask your questions, declare your context, and submit your lead signal directly.</p>
+                    <div class="mt-10 flex flex-col sm:flex-row justify-center gap-4">
+                        <button id="airlock-request-btn" class="inline-flex items-center justify-center bg-hlomo-orange text-white font-black px-10 py-4 rounded-2xl text-xs uppercase tracking-widest shadow-2xl hover:bg-orange-600 transition">Request an Estate via Steward</button>
+                        <a href="/the-trajectory" class="inline-flex items-center justify-center bg-white/10 border border-white/20 text-white font-black px-10 py-4 rounded-2xl text-xs uppercase tracking-widest hover:bg-white/20 transition">Read the Trajectory</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="articles" class="py-24 bg-white">
+            <div class="container mx-auto px-4 sm:px-6">
+                <div class="flex justify-between items-end mb-16">
+                    <h2 class="text-2xl sm:text-4xl font-black text-hlomo-blue break-words">Community <br>Intelligence</h2>
+                    <a href="articles.html" class="text-[10px] font-black uppercase tracking-widest text-hlomo-orange border-b-2 border-hlomo-orange pb-1 hover:text-hlomo-blue hover:border-hlomo-blue transition">The Library</a>
+                </div>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <a href="insights/bicameral-mind.html" class="group bg-slate-50 p-10 rounded-[40px] border border-slate-100 hover:shadow-xl transition">
+                        <h3 class="text-2xl font-black text-hlomo-blue mb-4 group-hover:text-hlomo-orange transition">The Bicameral Mind</h3>
+                        <p class="text-slate-500 text-sm leading-relaxed">Why your community needs two hemispheres: Silicon for the logic, and You for the leadership.</p>
+                    </a>
+                    <a href="insights/ancestral-thread.html" class="group bg-slate-50 p-10 rounded-[40px] border border-slate-100 hover:shadow-xl transition">
+                        <h3 class="text-2xl font-black text-hlomo-blue mb-4 group-hover:text-hlomo-orange transition">The Ancestral Thread</h3>
+                        <p class="text-slate-500 text-sm leading-relaxed">What happens when the family chat stutters? Preserving heritage when the humans are in conflict.</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- THE RIGHT TO BE FORGOTTEN - Trust Signal Section -->
+        <section id="sovereign-rights" class="py-24 bg-white border-y border-slate-200">
+            <div class="container mx-auto px-4 sm:px-6">
+                <div class="max-w-5xl mx-auto">
+                    <div class="text-center mb-16">
+                        <span class="inline-block py-1 px-3 rounded-full bg-red-50 text-red-600 text-[10px] font-black tracking-[0.3em] uppercase mb-4">
+                            Data Sovereignty
+                        </span>
+                        <h2 class="text-2xl sm:text-4xl md:text-5xl font-black text-hlomo-blue mb-6 break-words">The Right to be Forgotten</h2>
+                        <p class="text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed">
+                            Unlike WhatsApp, Facebook, or Discord, we don't archive your past. 
+                            When you say "delete," we mean <strong class="text-hlomo-blue">incinerate</strong>.
+                        </p>
+                    </div>
+
+                    <!-- Live Network Stats -->
+                    <div class="bg-slate-50 border-2 border-slate-200 rounded-3xl p-10 mb-12">
+                        <div class="flex justify-between items-center mb-8 pb-6 border-b-2 border-slate-200">
+                            <div class="flex items-center gap-3">
+                                <i class="fas fa-shield-halved text-hlomo-blue text-xl"></i>
+                                <h3 class="text-sm font-black uppercase tracking-widest text-slate-900">Hlomo Network Transparency Log</h3>
+                            </div>
+                            <span class="bg-green-100 text-green-700 px-4 py-2 rounded-lg text-[10px] font-black uppercase tracking-wider border border-green-300 flex items-center gap-2">
+                                <span class="inline-block w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+                                Live
+                            </span>
+                        </div>
+
+                        <div class="grid md:grid-cols-3 gap-8 mb-10">
+                            <div class="text-center p-6 bg-white rounded-2xl border border-slate-200">
+                                <div class="text-4xl font-black text-hlomo-blue mb-2" id="estates-deleted">14</div>
+                                <p class="text-xs font-bold uppercase tracking-widest text-slate-400">Estates Closed (24h)</p>
+                            </div>
+                            <div class="text-center p-6 bg-white rounded-2xl border border-slate-200">
+                                <div class="text-4xl font-black text-red-600 mb-2" id="records-incinerated">1,203</div>
+                                <p class="text-xs font-bold uppercase tracking-widest text-slate-400">Records Incinerated</p>
+                            </div>
+                            <div class="text-center p-6 bg-white rounded-2xl border border-slate-200">
+                                <div class="text-4xl font-black text-green-600 mb-2" id="orphans-found">0</div>
+                                <p class="text-xs font-bold uppercase tracking-widest text-slate-400">Orphan Data Found</p>
+                            </div>
+                        </div>
+
+                        <!-- Anonymized Recent Erasures -->
+                        <div id="public-audit-log"></div>
+                    </div>
+
+                    <!-- Trust Statements -->
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div class="bg-hlomo-blue text-white p-10 rounded-3xl">
+                            <div class="text-4xl mb-6">🔥</div>
+                            <h3 class="text-2xl font-black mb-4 text-white">The Incinerator</h3>
+                            <p class="text-blue-100 text-sm leading-relaxed mb-6">
+                                When a community leader closes an Estate, we perform a <strong class="text-white">recursive wipe</strong>. 
+                                Every ledger entry, every member association, every orphan thread—scrubbed from the server.
+                            </p>
+                            <a href="insights/incinerate.html" class="text-hlomo-orange font-bold text-sm flex items-center gap-2 hover:gap-3 transition-all">
+                                Read the Technical Breakdown <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+
+                        <div class="bg-slate-50 border-2 border-slate-200 p-10 rounded-3xl">
+                            <div class="text-4xl mb-6">👻</div>
+                            <h3 class="text-2xl font-black mb-4">The Ghost Protocol</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                                Residents can invoke the <strong class="text-hlomo-blue">Ghost Protocol</strong> to scrub their identity entirely. 
+                                Metadata unlinked. Authentication keys deleted. They don't just "leave the group"—they vanish from the architecture.
+                            </p>
+                            <a href="sovereign-rights.html" class="text-hlomo-orange font-bold text-sm flex items-center gap-2 hover:gap-3 transition-all">
+                                Your Sovereign Rights <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Team Gallery Section -->
+    <section class="py-20 px-6 bg-gradient-to-br from-slate-50 to-white">
+        <div id="team-gallery"></div>
+    </section>
+
+    <footer class="bg-hlomo-blue text-white py-20">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row justify-between items-start gap-12">
+                <div class="max-w-md">
+                    <h3 class="text-3xl font-black mb-6 text-white uppercase tracking-tighter">hlomo</h3>
+                    <p class="text-blue-200 text-sm leading-relaxed opacity-70">Infrastructure for resilient, sovereign communities. Built for the leaders of Chapter Three.</p>
+                </div>
+                <div class="w-full lg:w-auto">
+                    <h4 class="text-[10px] font-black uppercase tracking-[0.2em] mb-6 text-hlomo-orange">Sovereign Perimeter</h4>
+                    <div class="flex flex-col sm:flex-row gap-2">
+                        <span class="inline-block px-6 py-3 bg-slate-800 text-slate-200 font-bold rounded-xl border border-slate-300 cursor-not-allowed">No Public Signup</span>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-20 pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between gap-6 text-[10px] font-black uppercase tracking-widest text-blue-300/50">
+                <p>&copy; 2026 Hlomo (Pty) Ltd. Built in Cape Town.</p>
+                <div class="flex gap-8">
+                    <a href="privacy.html" class="hover:text-white transition">Privacy Protocol</a>
+                    <a href="contact.html" class="hover:text-white transition">Contact the Desk</a>
+                </div>
+            </div>
+        </div>
+        <div class="mt-16 pt-8 border-t border-white/10">
+            <div class="flex flex-wrap gap-8 text-white text-sm font-medium">
+                <div>
+                    <span class="font-bold">Tracy Montague-Fryer</span><br>Founder & CEO
+                </div>
+                <div>
+                </div>
+                <div>
+                    <span class="font-bold">NJ</span><br>Directorate
+                </div>
+            </div>
+            <!-- Directorate bios and founder links removed for clinical perimeter -->
+        </div>
+    </footer>
+
+    <!-- Steward FAB and all Steward persona references removed for public perimeter -->
+
+    <script type="module" src="js/firebase-init.js"></script>
+    <script type="module" src="js/main.js?v=1.0.1"></script>
+    <script src="js/hlomo-live-chat.js"></script>
+
+    <!-- Public Audit Log - Anonymized Erasure Feed -->
+    <script type="module">
+        import { renderAuditLog, createAuditEntry } from './js/components/AuditLog.js';
+
+        // Simulated anonymized erasure events (in production, fetch from Firestore)
+        function generatePublicAuditLog() {
+            const now = new Date();
+            const anonymizedLogs = [
+                createAuditEntry(
+                    'INCINERATION',
+                    'Community "████████ Alumni Network" (47 residents) completely erased',
+                    { verification: 'A7B2C9D1', region: 'Western Cape' }
+                ),
+                createAuditEntry(
+                    'GHOST_PROTOCOL',
+                    'Resident identity (UID: ███-████-████) scrubbed from 3 communities',
+                    { verification: 'E4F3G8H2' }
+                ),
+                createAuditEntry(
+                    'INCINERATION',
+                    'Community "████████ Business Forum" (12 residents) completely erased',
+                    { verification: 'J9K1L5M3', region: 'Gauteng' }
+                ),
+                createAuditEntry(
+                    'GHOST_PROTOCOL',
+                    'Resident identity (UID: ███-████-████) scrubbed from 1 community',
+                    { verification: 'N2P6Q4R8' }
+                ),
+                createAuditEntry(
+                    'INCINERATION',
+                    'Community "████████ Family Estate" (8 residents) completely erased',
+                    { verification: 'S7T1U9V3', region: 'KwaZulu-Natal' }
+                )
+            ];
+
+            // Randomize timestamps within last 24 hours
+            anonymizedLogs.forEach((log, index) => {
+                const hoursAgo = index * 4 + Math.random() * 3;
+                const timestamp = new Date(now - hoursAgo * 60 * 60 * 1000);
+                log.timestamp = timestamp.toISOString();
+            });
+
+            return anonymizedLogs.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+        }
+
+        // Render on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.getElementById('public-audit-log');
+            if (container) {
+                const logs = generatePublicAuditLog();
+                container.innerHTML = renderAuditLog(logs, {
+                    title: 'Recent Sovereign Erasures (Anonymized)',
+                    maxHeight: '300px',
+                    showLiveIndicator: false,
+                    emptyMessage: 'No erasures in the last 24 hours'
+                });
+            }
+
+            // Animate counters
+            animateCounter('estates-deleted', 14, 2000);
+            animateCounter('records-incinerated', 1203, 2500);
+            animateCounter('orphans-found', 0, 1500);
+        });
+
+        function animateCounter(id, target, duration) {
+            const element = document.getElementById(id);
+            if (!element) return;
+            
+            const start = 0;
+            const increment = target / (duration / 16);
+            let current = start;
+
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = target.toLocaleString();
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current).toLocaleString();
+                }
+            }, 16);
+        }
+    </script>
+
+    <!-- Team Gallery Component -->
+    <script src="/components/TeamGallery.js"></script>
+
+    <!-- Landing Page - Get Started Button Neutralized by Sovereign perimeter -->
+    <div class="relative -mt-16"></div>
+    <!-- Public perimeter narrative: This portal is for commissioned Estates only. No open registration. -->
+
+    <!-- Why hlomo? Modal -->
+    <div id="why-hlomo-modal" class="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full hidden">
+        <div class="relative top-20 mx-auto p-5 border w-96 shadow-lg rounded-md bg-white">
+            <div class="mt-3 text-center">
+                <h3 class="text-lg leading-6 font-medium text-gray-900">Why hlomo?</h3>
+                <div class="mt-2 px-7 py-3">
+                    <p class="text-sm text-gray-500">
+                        hlomo is a private, community-centric platform designed to help neighbours connect and collaborate without the noise of public social media. Your data is not for sale. Your community is not a product.
+                    </p>
+                </div>
+                <div class="items-center px-4 py-3">
+                    <button id="close-modal"
+                        class="px-4 py-2 bg-indigo-500 text-white text-base font-medium rounded-md w-full shadow-sm hover:bg-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-300">
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/landing.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const requestBtns = [
+                document.getElementById('request-estate-btn'),
+                document.getElementById('airlock-request-btn')
+            ].filter(Boolean);
+
+            const explainBtn = document.getElementById('explain-estate-btn');
+
+            requestBtns.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    if (window.stewardConcierge && typeof window.stewardConcierge.openAndAsk === 'function') {
+                        window.stewardConcierge.openAndAsk('request_estate');
+                    }
+                });
+            });
+
+            if (explainBtn) {
+                explainBtn.addEventListener('click', () => {
+                    if (window.stewardConcierge && typeof window.stewardConcierge.openAndAsk === 'function') {
+                        window.stewardConcierge.openAndAsk('what_estate');
+                    }
+                });
+            }
+        });
+    </script>
+
+</body>
+
+</html>

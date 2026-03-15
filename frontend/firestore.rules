@@ -1,0 +1,312 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isCommunityAdmin(communityId) {
+      return request.auth != null
+        && communityId is string
+        && (
+          request.auth.uid in get(/databases/$(database)/documents/communities/$(communityId)).data.admins
+          || request.auth.uid in get(/databases/$(database)/documents/communities/$(communityId)).data.adminUIDs
+          || request.auth.uid == get(/databases/$(database)/documents/communities/$(communityId)).data.createdBy
+        );
+    }
+
+    function isCommunityMember(communityId) {
+      return request.auth != null
+        && communityId is string
+        && (
+          request.auth.uid in get(/databases/$(database)/documents/communities/$(communityId)).data.memberIds
+          || request.auth.uid in get(/databases/$(database)/documents/communities/$(communityId)).data.admins
+          || request.auth.uid in get(/databases/$(database)/documents/communities/$(communityId)).data.adminUIDs
+          || request.auth.uid == get(/databases/$(database)/documents/communities/$(communityId)).data.createdBy
+        );
+    }
+    
+    // Users collection - users can read/write their own profile
+    match /users/{userId} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null && request.auth.uid == userId;
+    }
+    
+    // The Desk: Only admins of a community can read/write the root doc and subcollections.
+    match /communities/{communityId} {
+      allow read, write: if isCommunityAdmin(communityId);
+    }
+
+    match /communities/{communityId}/{document=**} {
+      allow read, write: if isCommunityAdmin(communityId);
+    }
+    
+    // Events collection - estate-scoped legacy surface.
+    match /events/{eventId} {
+      allow read: if resource.data.estateId is string
+                  && isCommunityMember(resource.data.estateId);
+      allow create: if request.resource.data.estateId is string
+                    && isCommunityMember(request.resource.data.estateId)
+                    && request.resource.data.createdBy == request.auth.uid;
+      allow update, delete: if resource.data.estateId is string
+                            && (
+                              request.auth.uid == resource.data.createdBy
+                              || isCommunityAdmin(resource.data.estateId)
+                            );
+    }
+    
+    // WhatsApp messages collection - server only.
+    match /whatsapp_messages/{messageId} {
+      allow read, write: if false;
+    }
+    
+    // Pilot signups (public landing page email capture)
+    match /pilot-signups/{signupId} {
+      allow read: if false; // No public reads
+      allow create: if true; // Anyone can sign up for pilot
+    }
+    
+    // AI course interest form
+    match /ai_course_interest/{interestId} {
+      allow read: if false;
+      allow create: if true;
+    }
+    
+    // Vault collection - shared files per community
+    match /vault/{fileId} {
+      // Members can read vault files from their communities
+      allow read: if resource.data.communityId is string
+                  && isCommunityMember(resource.data.communityId);
+      
+      // Members can add files to their community's vault
+      allow create: if request.resource.data.communityId is string
+                    && isCommunityMember(request.resource.data.communityId)
+                    && request.resource.data.uploaderId == request.auth.uid;
+      
+      // Only uploader can update their own files
+      allow update: if request.auth != null 
+                    && request.auth.uid == resource.data.uploaderId;
+      
+      // Only uploader or community owner can delete
+      allow delete: if request.auth != null 
+                    && (request.auth.uid == resource.data.uploaderId
+                        || isCommunityAdmin(resource.data.communityId));
+    }
+    
+    // Nudges collection - smart reminders for community admins
+    match /nudges/{nudgeId} {
+      // All community members can read nudges (to see reminders)
+      allow read: if resource.data.communityId is string
+                  && isCommunityMember(resource.data.communityId);
+      
+      allow create: if request.resource.data.communityId is string
+                    && isCommunityAdmin(request.resource.data.communityId);
+      
+      // Admins and nudge targets can update (dismiss, act on)
+      allow update: if request.auth != null 
+                    && (isCommunityAdmin(resource.data.communityId) 
+                        || request.auth.uid == resource.data.memberId);
+      
+      // Only admins can delete nudges
+      allow delete: if resource.data.communityId is string
+                    && isCommunityAdmin(resource.data.communityId);
+    }
+    
+    // Notifications collection - real-time user notifications
+    match /notifications/{notificationId} {
+      // Users can read their own notifications
+      allow read: if request.auth != null 
+                  && request.auth.uid == resource.data.recipientId;
+      
+      // System can create notifications
+      allow create: if request.auth != null;
+      
+      // Users can update (mark as read) their own notifications
+      allow update: if request.auth != null 
+                    && request.auth.uid == resource.data.recipientId;
+      
+      // Users can delete their own notifications
+      allow delete: if request.auth != null 
+                    && request.auth.uid == resource.data.recipientId;
+    }
+    
+    // Community invites - zero-trust invite system
+    match /community_invites/{inviteId} {
+      // Prevent enumeration: allow direct token lookup only.
+      allow get: if resource.data.communityId is string
+                 && isCommunityAdmin(resource.data.communityId);
+      allow list: if false;
+
+      // Only admins of the target community can create invites.
+      allow create: if request.resource.data.keys().hasAll(['communityId'])
+                    && request.resource.data.communityId is string
+                    && isCommunityAdmin(request.resource.data.communityId);
+
+      // Enforce server-side consumption flow.
+      allow update, delete: if false;
+    }
+
+    // Strike 17: Estate-scoped persistent truth ledger.
+    // Legacy docs without estateId are intentionally unreadable until remediated.
+    match /estate_context/{factId} {
+      allow read: if request.auth != null
+                  && resource.data.estateId is string
+                  && isCommunityAdmin(resource.data.estateId);
+      allow update, delete: if request.auth != null
+                            && resource.data.estateId is string
+                            && isCommunityAdmin(resource.data.estateId);
+      allow create: if false;
+    }
+
+    // Strike 17: Quarantine bucket for legacy persistent truths that cannot be safely mapped.
+    match /estate_context_quarantine/{factId} {
+      allow read, write, create, update, delete: if false;
+    }
+    
+    // Question responses - server only.
+    match /question_responses/{responseId} {
+      allow read, write: if false;
+    }
+    
+    // Sovereign Candidate leads - public landing page email capture
+    match /sovereign-leads/{leadId} {
+      allow read: if false; // No public reads (admin only via console)
+      allow create: if true; // Anyone can submit lead form
+    }
+
+    // Estate applications captured via Trajectory Airlock
+    match /estate_applications/{applicationId} {
+      allow read: if false;
+      allow create: if true;
+    }
+
+    // === HLOMO 2.0 - ESTATES & RESIDENTS ===
+
+    // Estates are visible to members/admins of the estate only.
+    match /estates/{estateId} {
+      allow read: if isCommunityMember(estateId);
+      allow write: if false;
+    }
+
+    // Bazaar items are readable by anyone in the estate.
+    match /estates/{estateId}/bazaar/{itemId} {
+      allow read: if isCommunityMember(estateId);
+      allow create: if request.resource.data.estateId is string
+                    && request.resource.data.estateId == estateId
+                    && isCommunityAdmin(estateId);
+      allow update, delete: if resource.data.estateId is string
+                            && resource.data.estateId == estateId
+                            && isCommunityAdmin(estateId);
+    }
+
+    // Residents can only read and write their own data.
+    // residentId is the user's phone number, which we don't have in request.auth.uid
+    // This rule is a placeholder; true security is handled by Cloud Functions.
+    // Client-side access to resident data should be avoided.
+    match /residents/{residentId} {
+      allow read, write: if false; // Default deny on client
+    }
+
+    // The security ledger is server-only. No client access.
+    match /security_ledger/{logId} {
+        allow read, write, create, delete: if false;
+    }
+
+    // The pulse check results are server-only. No client access.
+    match /pulse_checks/{checkId} {
+        allow read, write, create, delete: if false;
+    }
+
+
+    // === LEGACY SOVEREIGN DESK COLLECTIONS ===
+
+    // Resident Ledger - sovereign audit trail for each resident
+    match /residentLedger/{entryId} {
+      allow read: if request.auth != null && 
+                     request.auth.uid == resource.data.residentId;
+      allow create: if true; // Cloud Functions manage ledger
+    }
+
+    // Outreach Leads - server only.
+    match /outreachLeads/{leadId} {
+      allow read: if false; // Admin-only via console
+      allow write: if false; // Cloud Functions only
+    }
+
+    // Albums - Sovereign Heritage (high-res photo galleries)
+    match /albums/{albumId} {
+      allow read: if request.auth != null && 
+                     (request.auth.uid == resource.data.residentId ||
+                      request.auth.uid in resource.data.sharedWith);
+      allow create: if request.auth != null &&
+                       request.resource.data.residentId == request.auth.uid;
+      allow update: if request.auth != null &&
+                       request.auth.uid == resource.data.residentId;
+      allow delete: if request.auth != null &&
+                       request.auth.uid == resource.data.residentId;
+    }
+
+    // Catalogue - Sovereign Bazaar (strict estate scoping)
+    match /catalogue/{itemId} {
+      allow read: if resource.data.estateId is string
+                  && isCommunityMember(resource.data.estateId);
+      allow create: if request.resource.data.estateId is string
+                    && isCommunityMember(request.resource.data.estateId)
+                    && request.resource.data.createdBy == request.auth.uid;
+      allow update, delete: if resource.data.estateId is string
+                            && isCommunityAdmin(resource.data.estateId);
+    }
+
+    // Pending Bazaar submissions from Steward routing path.
+    match /catalogue_pending/{itemId} {
+      allow read: if resource.data.estateId is string
+                  && isCommunityAdmin(resource.data.estateId);
+      allow create: if false;
+      allow update, delete: if resource.data.estateId is string
+                            && isCommunityAdmin(resource.data.estateId);
+    }
+
+    // Admin terminal queues for Bazaar approvals/rejections.
+    match /catalogue_approved/{itemId} {
+      allow read: if resource.data.estateId is string
+                  && isCommunityMember(resource.data.estateId);
+      allow create: if request.resource.data.estateId is string
+                    && isCommunityAdmin(request.resource.data.estateId);
+      allow update, delete: if resource.data.estateId is string
+                            && isCommunityAdmin(resource.data.estateId);
+    }
+
+    match /catalogue_rejected/{itemId} {
+      allow read: if resource.data.estateId is string
+                  && isCommunityAdmin(resource.data.estateId);
+      allow create: if request.resource.data.estateId is string
+                    && isCommunityAdmin(request.resource.data.estateId);
+      allow update, delete: if resource.data.estateId is string
+                            && isCommunityAdmin(resource.data.estateId);
+    }
+
+    // Strike 15: Analytics telemetry stream (readable for authenticated ops only)
+    match /pilot_field_signals/{signalId} {
+      allow read: if resource.data.estateId is string
+                  && isCommunityAdmin(resource.data.estateId);
+      allow create, update, delete: if false;
+    }
+
+    // Strike 15: Finance queue operations for Desk dashboard workflows
+    match /finance_pending/{docId} {
+      allow read: if resource.data.estateId is string
+                  && isCommunityAdmin(resource.data.estateId);
+      allow create: if false;
+      allow update, delete: if resource.data.estateId is string
+                            && isCommunityAdmin(resource.data.estateId);
+    }
+
+    match /finance_verified/{docId} {
+      allow read, update, delete: if resource.data.estateId is string
+                                  && isCommunityAdmin(resource.data.estateId);
+      allow create: if false;
+    }
+
+    match /finance_rejected/{docId} {
+      allow read, update, delete: if resource.data.estateId is string
+                                  && isCommunityAdmin(resource.data.estateId);
+      allow create: if false;
+    }
+  }
+}

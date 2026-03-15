@@ -1,0 +1,32 @@
+{
+  "name": "hlomo-community-platform",
+  "version": "0.1.0",
+  "description": "A community platform designed to connect people and facilitate positive change.",
+  "type": "module",
+  "main": "backend/api/index.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node backend/api/index.js",
+    "dev": "node backend/api/index.js",
+    "prod": "NODE_ENV=production node backend/api/index.js",
+    "deploy": "npm install --production && node backend/api/index.js",
+    "test": "echo \"No tests specified\" && exit 0"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.24.1",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-session": "^1.18.0",
+    "firebase-admin": "^12.7.0",
+    "firebase-functions": "^7.0.3",
+    "firestore-store": "^2.0.2",
+    "googleapis": "^164.1.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "resend": "^6.9.1",
+    "vercel": "^48.3.0"
+  },
+  "keywords": []
+}

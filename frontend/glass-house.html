@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Operation Glass House: The hlomo Competitive Moat</title>
+    <meta name="description" content="Interactive competitive analysis demonstrating hlomo's Blue Ocean market position in the community health space.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* hlomo brand colors */
+        :root {
+            --hlomo-blue: #1A2B44;
+            --hlomo-orange: #F97316;
+        }
+
+        .hlomo-blue { background-color: var(--hlomo-blue); }
+        .text-hlomo-blue { color: var(--hlomo-blue); }
+        .text-hlomo-orange { color: var(--hlomo-orange); }
+        .border-hlomo-orange { border-color: var(--hlomo-orange); }
+
+        /* Chart container */
+        .chart-container {
+            position: relative; 
+            width: 100%;
+            max-width: 900px;
+            height: 60vh;
+            max-height: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Tab navigation */
+        .tab-btn {
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+            color: #4B5563;
+            border-bottom: 4px solid transparent;
+            transition: all 0.2s ease-in-out;
+        }
+        .tab-btn:hover {
+            color: #4F46E5;
+            border-bottom-color: #A5B4FC;
+        }
+        .tab-btn.active {
+            color: var(--hlomo-blue);
+            border-bottom-color: var(--hlomo-orange);
+        }
+
+        /* View panels */
+        .view-panel {
+            display: none;
+        }
+        .view-panel.active {
+            display: block;
+        }
+
+        /* Quadrant styling */
+        .quadrant {
+            padding: 1rem;
+            border: 2px dashed #D1D5DB;
+            border-radius: 0.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 200px;
+        }
+        .quadrant-title {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: #374151;
+        }
+        .quadrant-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #6B7280;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Confidential badge */
+        .confidential-badge {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 12px;
+            box-shadow: 0 4px 15px rgba(220, 38, 38, 0.4);
+            z-index: 1000;
+            letter-spacing: 1px;
+        }
+
+        /* Enhanced detail pane */
+        .detail-card {
+            border-left: 4px solid;
+            padding-left: 1rem;
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
+            margin-top: 0.75rem;
+            margin-bottom: 0.75rem;
+        }
+
+        /* Table enhancements */
+        .comparison-table td {
+            vertical-align: top;
+        }
+
+        /* Smooth transitions */
+        * {
+            transition: all 0.2s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Confidential Badge -->
+    <div class="confidential-badge">
+        🔒 CONFIDENTIAL - ADVISORY BOARD ONLY
+    </div>
+
+    <!-- Header -->
+    <header class="bg-gradient-to-r from-hlomo-blue to-blue-900 text-white shadow-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h1 class="text-4xl font-bold">Operation Glass House</h1>
+                    <p class="mt-2 text-xl text-orange-300">The hlomo Competitive Moat & Market Gap Analysis</p>
+                    <p class="mt-1 text-sm text-gray-300">November 2025 • Prepared for Advisory Board</p>
+                </div>
+                <div class="hidden md:block">
+                    <div class="text-6xl">🏰</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="bg-white border-b-2 border-gray-200 sticky top-0 z-10 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex space-x-2">
+                <button id="nav-map" class="tab-btn active" onclick="switchTab('map')">
+                    📊 Market Gap Map
+                </button>
+                <button id="nav-moat" class="tab-btn" onclick="switchTab('moat')">
+                    🏰 The "Pivot Penalty" (Moat)
+                </button>
+                <button id="nav-turn" class="tab-btn" onclick="switchTab('turn')">
+                    🤝 Partnership: Turn.io
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- View 1: Interactive Market Gap Map -->
+        <div id="view-map" class="view-panel active">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-bold text-hlomo-blue mb-3">The "Community Health" Gap</h2>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+                    This interactive analysis reveals the competitive landscape. 
+                    <strong class="text-hlomo-orange">Click any bubble on the map</strong> to see detailed analysis.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                
+                <!-- Left Column: The Interactive Chart -->
+                <div class="lg:col-span-2 bg-white p-6 rounded-xl shadow-lg border border-gray-200">
+                    <div class="relative w-full">
+                        <!-- X-Axis Label -->
+                        <p class="text-center text-sm font-semibold text-gray-600 mb-2">
+                            ← <span class="text-amber-600">Commerce / Support</span> ... <span class="text-indigo-600">Connection / Belonging</span> →
+                        </p>
+                        
+                        <div class="flex items-center">
+                            <!-- Y-Axis Label -->
+                            <div class="flex items-center justify-center" style="width: 40px; writing-mode: vertical-rl; transform: rotate(180deg);">
+                                <p class="text-sm font-semibold text-gray-600">
+                                    ← Low Friction ... High Friction →
+                                </p>
+                            </div>
+                            
+                            <!-- Quadrant Grid & Chart -->
+                            <div class="flex-1 relative">
+                                <!-- Quadrant Backgrounds -->
+                                <div class="grid grid-cols-2 grid-rows-2 absolute inset-0 pointer-events-none">
+                                    <div class="quadrant border-r border-b">
+                                        <span class="quadrant-label">Quadrant 2</span>
+                                        <span class="quadrant-title text-amber-600">The "Commercial Bots"</span>
+                                    </div>
+                                    <div class="quadrant border-b">
+                                        <span class="quadrant-label">Quadrant 1</span>
+                                        <span class="quadrant-title text-rose-600">The "Gated Gardens"</span>
+                                    </div>
+                                    <div class="quadrant border-r">
+                                        <span class="quadrant-label">Quadrant 3</span>
+                                        <span class="quadrant-title text-gray-500">The "Manual Chaos"</span>
+                                    </div>
+                                    <div class="quadrant">
+                                        <span class="quadrant-label">Quadrant 4</span>
+                                        <span class="quadrant-title text-hlomo-orange">The "hlomo Zone"</span>
+                                    </div>
+                                </div>
+                                
+                                <!-- Chart.js Canvas Container -->
+                                <div class="chart-container">
+                                    <canvas id="gap-map-chart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Dynamic Detail Pane -->
+                <div id="detail-pane" class="lg:col-span-1 bg-white p-6 rounded-xl shadow-lg border-2 border-gray-200 h-full">
+                    <!-- Initial Content (will be replaced by JS) -->
+                    <div class="text-center">
+                        <span class="text-6xl mb-4 inline-block">👆</span>
+                        <h3 class="text-xl font-bold text-gray-900 mt-4">Select a Player</h3>
+                        <p class="text-gray-600 mt-3 text-sm leading-relaxed">
+                            Click any bubble on the map to load competitive analysis and understand why they fail to solve the African community crisis.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Key Insights Below Chart -->
+            <div class="mt-8 bg-indigo-50 border-l-4 border-hlomo-orange p-6 rounded-r-lg">
+                <h3 class="text-xl font-bold text-hlomo-blue mb-2">💡 Key Insight: The $57B Blue Ocean</h3>
+                <p class="text-gray-700 leading-relaxed">
+                    hlomo is the <strong>only player</strong> in the Low Friction / High Connection quadrant. 
+                    We bring Circle.so's community health metrics into WhatsApp's accessibility, 
+                    powered by AI to eliminate the "Manual Chaos" that burns out 73% of African community leaders within 18 months.
+                </p>
+            </div>
+        </div>
+
+        <!-- View 2: The "Pivot Penalty" (Moat) -->
+        <div id="view-moat" class="view-panel">
+            <div class="bg-white p-8 rounded-xl shadow-lg border border-gray-200">
+                <h2 class="text-3xl font-bold text-hlomo-blue mb-4">The "Pivot Penalty": Why They Can't Just Copy Us</h2>
+                <p class="text-lg text-gray-600 mb-6 leading-relaxed">
+                    Investors will ask: <em>"Why can't WATI just build a sentiment dashboard?"</em> 
+                    This table is the answer. It's not about code; it's about fundamental architecture and business model. 
+                    They optimize for <strong class="text-amber-600">Efficiency</strong>. 
+                    We optimize for <strong class="text-hlomo-orange">Empathy</strong>. 
+                    You cannot do both in the same codebase.
+                </p>
+
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y-2 divide-gray-300 border-2 border-gray-300 comparison-table">
+                        <thead class="bg-gray-100">
+                            <tr>
+                                <th class="px-6 py-4 text-left text-sm font-bold text-gray-700 uppercase tracking-wider w-1/4">
+                                    Dimension
+                                </th>
+                                <th class="px-6 py-4 text-left text-sm font-bold text-amber-700 uppercase tracking-wider w-3/8 bg-amber-50 border-l-2 border-r-2 border-gray-300">
+                                    The Competitor (WATI/Bots)
+                                </th>
+                                <th class="px-6 py-4 text-left text-sm font-bold text-hlomo-blue uppercase tracking-wider w-3/8 bg-orange-50 border-l-2 border-gray-300">
+                                    The hlomo "Community OS"
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200">
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4 font-bold text-gray-800">Core Data Object</td>
+                                <td class="px-6 py-4 bg-amber-50 border-l-2 border-r-2 border-gray-300">
+                                    <code class="font-mono text-sm bg-amber-100 px-2 py-1 rounded">Ticket_ID</code>
+                                    <div class="text-sm text-gray-600 mt-1">(Transactional mindset)</div>
+                                </td>
+                                <td class="px-6 py-4 bg-orange-50 border-l-2 border-gray-300">
+                                    <code class="font-mono text-sm bg-orange-100 px-2 py-1 rounded">Relationship_Graph</code>
+                                    <div class="text-sm text-gray-600 mt-1">(Relational mindset)</div>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4 font-bold text-gray-800">Privacy Model</td>
+                                <td class="px-6 py-4 bg-amber-50 border-l-2 border-r-2 border-gray-300">
+                                    <strong class="text-amber-700">Read Content</strong>
+                                    <div class="text-sm text-gray-600 mt-1">Store messages to automate replies</div>
+                                </td>
+                                <td class="px-6 py-4 bg-orange-50 border-l-2 border-gray-300">
+                                    <strong class="text-hlomo-orange">Read Patterns</strong>
+                                    <div class="text-sm text-gray-600 mt-1">Tokenize intent to measure health</div>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4 font-bold text-gray-800">Legal Risk</td>
+                                <td class="px-6 py-4 bg-amber-50 border-l-2 border-r-2 border-gray-300">
+                                    <span class="inline-block px-3 py-1 bg-red-100 text-red-700 rounded-full font-bold text-sm">HIGH</span>
+                                    <div class="text-sm text-gray-600 mt-1">Stores PII/Messages (POPIA liability)</div>
+                                </td>
+                                <td class="px-6 py-4 bg-orange-50 border-l-2 border-gray-300">
+                                    <span class="inline-block px-3 py-1 bg-green-100 text-green-700 rounded-full font-bold text-sm">ZERO</span>
+                                    <div class="text-sm text-gray-600 mt-1">Tokenized intent only (POPIA compliant)</div>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4 font-bold text-gray-800">Success Metric</td>
+                                <td class="px-6 py-4 bg-amber-50 border-l-2 border-r-2 border-gray-300">
+                                    <strong class="text-amber-700">"Resolution Time"</strong>
+                                    <div class="text-sm text-gray-600 mt-1">How fast can we close this ticket?</div>
+                                </td>
+                                <td class="px-6 py-4 bg-orange-50 border-l-2 border-gray-300">
+                                    <strong class="text-hlomo-orange">"Catalytic Action"</strong>
+                                    <div class="text-sm text-gray-600 mt-1">Did this strengthen member bonds?</div>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4 font-bold text-gray-800">User Experience</td>
+                                <td class="px-6 py-4 bg-amber-50 border-l-2 border-r-2 border-gray-300">
+                                    <strong class="text-amber-700">"Buy / Support"</strong>
+                                    <div class="text-sm text-gray-600 mt-1">Customer service mindset</div>
+                                </td>
+                                <td class="px-6 py-4 bg-orange-50 border-l-2 border-gray-300">
+                                    <strong class="text-hlomo-orange">"Belong / Engage"</strong>
+                                    <div class="text-sm text-gray-600 mt-1">Community building mindset</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="mt-6 bg-red-50 border-l-4 border-red-600 p-4 rounded-r">
+                    <p class="text-sm text-gray-700">
+                        <strong class="text-red-700">⚠️ The Moat:</strong> To pivot to our model, competitors must:
+                        (1) Rebuild their entire data schema,
+                        (2) Retrain their AI on community patterns (not support tickets),
+                        (3) Abandon their current revenue model, and
+                        (4) Accept ZERO legal risk tolerance. This is a 24-month, company-destroying pivot.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- View 3: Deep Dive: Turn.io -->
+        <div id="view-turn" class="view-panel">
+            <div class="bg-white p-8 rounded-xl shadow-lg border border-gray-200">
+                <h2 class="text-3xl font-bold text-hlomo-blue mb-4">Deep Dive: The Turn.io Partnership Ecosystem</h2>
+                <p class="text-lg text-gray-600 mb-8 leading-relaxed">
+                    Turn.io is a highly respected partner in the "Social Impact on WhatsApp" space. 
+                    We build on their foundation by addressing a complementary need: the clinic vs the clubhouse.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                    <div class="border-2 border-teal-200 p-6 rounded-xl bg-teal-50">
+                        <div class="flex items-center mb-4">
+                            <span class="text-3xl mr-3">🏥</span>
+                            <h3 class="text-2xl font-bold text-teal-700">Turn.io: The Clinic</h3>
+                        </div>
+                        <p class="text-gray-700 mb-4">
+                            Turn.io excels at <strong>broadcast and case management</strong> — delivering critical information and services at scale.
+                        </p>
+                        <div class="space-y-3">
+                            <div class="detail-card border-teal-400">
+                                <strong class="text-teal-700">Analogy:</strong>
+                                <p class="text-gray-600">The Health Clinic (Expert → Patient)</p>
+                            </div>
+                            <div class="detail-card border-teal-400">
+                                <strong class="text-teal-700">Use Case:</strong>
+                                <p class="text-gray-600">WHO health alerts, NGO helplines, government services — 1:1 and broadcast at scale</p>
+                            </div>
+                            <div class="detail-card border-teal-400">
+                                <strong class="text-teal-700">Solves For:</strong>
+                                <p class="text-gray-600">Information Delivery & Case Management (Organization → Beneficiary)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="border-4 border-hlomo-orange p-6 rounded-xl bg-orange-50 shadow-lg">
+                        <div class="flex items-center mb-4">
+                            <span class="text-3xl mr-3">🏘️</span>
+                            <h3 class="text-2xl font-bold text-hlomo-blue">hlomo: The Clubhouse</h3>
+                        </div>
+                        <p class="text-gray-700 mb-4">
+                            hlomo focuses on <strong>peer-to-peer community health</strong> — building social cohesion and member connections.
+                        </p>
+                        <div class="space-y-3">
+                            <div class="detail-card border-hlomo-orange">
+                                <strong class="text-hlomo-orange">Analogy:</strong>
+                                <p class="text-gray-600">The Community Clubhouse (Member ↔ Member)</p>
+                            </div>
+                            <div class="detail-card border-hlomo-orange">
+                                <strong class="text-hlomo-orange">Use Case:</strong>
+                                <p class="text-gray-600">Analyzing group dynamics, facilitating peer connections, detecting community needs</p>
+                            </div>
+                            <div class="detail-card border-hlomo-orange">
+                                <strong class="text-hlomo-orange">Solves For:</strong>
+                                <p class="text-gray-600">Social Cohesion & Community Health (Member ↔ Member)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-green-50 border-l-4 border-green-600 p-6 rounded-r-lg">
+                    <h4 class="font-bold text-green-900 text-lg mb-2">🤝 The Complementary Partnership</h4>
+                    <p class="text-gray-700 leading-relaxed mb-3">
+                        <strong>Turn.io</strong> helps organizations <em>deliver services to</em> communities (clinic model: broadcast, case management, information delivery). 
+                        <strong>hlomo</strong> helps community members <em>support each other</em> (clubhouse model: peer connections, social cohesion, community health).
+                    </p>
+                    <p class="text-gray-700 leading-relaxed">
+                        We analyze the <strong>peer-to-peer graph</strong> to strengthen community bonds, while Turn.io optimizes the <strong>organization-to-beneficiary pipeline</strong> for service delivery. 
+                        These are different data models, different success metrics, and <em>complementary value propositions</em>. 
+                        Communities need both the clinic <em>and</em> the clubhouse.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer / Conclusion -->
+        <footer class="mt-16 bg-gradient-to-r from-hlomo-blue to-blue-900 text-white p-8 rounded-xl shadow-2xl">
+            <div class="text-center max-w-4xl mx-auto">
+                <h3 class="text-3xl font-bold mb-4">🌊 Conclusion: The Blue Ocean</h3>
+                <div class="space-y-4 text-lg leading-relaxed">
+                    <p>
+                        We are <strong class="text-orange-300">not competing</strong> with WATI; 
+                        we are <strong class="text-orange-300">saving communities</strong> <em>from</em> WATI.
+                    </p>
+                    <p>
+                        We are <strong class="text-orange-300">not competing</strong> with Circle; 
+                        we are <strong class="text-orange-300">reaching the 90%</strong> of Africa that Circle <em>cannot reach</em>.
+                    </p>
+                    <p>
+                        We <strong class="text-orange-300">partner with</strong> Turn.io's ecosystem; 
+                        they deliver <strong class="text-orange-300">expert services</strong> (the clinic), we nurture <em>peer connections</em> (the clubhouse).
+                    </p>
+                </div>
+                <div class="mt-8 pt-8 border-t-2 border-orange-300">
+                    <p class="text-2xl font-bold text-orange-300">
+                        We are the only player in the Low Friction / High Connection quadrant.
+                    </p>
+                    <p class="text-xl mt-2">
+                        That is our <span class="text-3xl font-bold text-yellow-300">$57B Blue Ocean</span>.
+                    </p>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Document Footer -->
+        <div class="mt-12 text-center text-sm text-gray-500 pb-8">
+            <p>Operation Glass House • hlomo Advisory Board Analysis</p>
+            <p class="mt-1">Generated November 2025 • Confidential & Proprietary</p>
+        </div>
+
+    </main>
+
+    <script>
+        // --- COMPETITOR DATA STORE ---
+        const competitorData = {
+            'hlomo': {
+                title: 'The "hlomo Zone" (Our Blue Ocean)',
+                color: 'text-hlomo-orange',
+                quadrant: 'Low Friction / High Connection (AI-Powered)',
+                players: 'hlomo (Sole Occupant)',
+                dna: 'Community Health OS built for relationships, not transactions.',
+                analysis: 'We bring the "metrics of Circle.so" into the "low friction of WhatsApp," powered by AI to solve the "Manual Chaos." Our "Sovereignty-First" privacy architecture (tokenized patterns, not stored messages) makes us the only choice for risk-averse African institutions. We measure what matters: member-to-member connection strength, not ticket resolution time.'
+            },
+            'bots': {
+                title: 'The "Commercial Bots" (Quadrant 2)',
+                color: 'text-amber-600',
+                quadrant: 'Low Friction / High Commerce Intent',
+                players: 'WATI, Respond.io, Zoko, Interakt',
+                dna: 'Customer support & sales automation tools optimized for efficiency.',
+                analysis: 'Excellent technology, but purely transactional. Their architecture treats members as "Ticket_IDs" or "Leads," not people in a social graph. They optimize for speed (resolution time), not depth (relationship building). Their AI kills community "vibes" with sales automation. Great for e-commerce, toxic for belonging. The "Pivot Penalty": Their entire data model is transactional, not relational.'
+            },
+            'gardens': {
+                title: 'The "Gated Gardens" (Quadrant 1)',
+                color: 'text-rose-600',
+                quadrant: 'High Friction / High Connection',
+                players: 'Circle.so, Mighty Networks, Nas.io, Geneva',
+                dna: 'Desktop-first platforms built for the US/EU creator economy.',
+                analysis: 'Excellent features (threading, analytics, monetization), but they catastrophically fail in Africa. (1) The "Download Barrier" guarantees 90% drop-off at onboarding. (2) The "Data Tax" (high data costs for constant syncing) kills adoption at the last mile. (3) Cultural mismatch: Africans live on WhatsApp 24/7. If you are not on WhatsApp, you do not exist. Circle.so costs $50-300/month. hlomo will cost R398 ($25). Game over.'
+            },
+            'manual': {
+                title: 'The "Manual Chaos" (Quadrant 3)',
+                color: 'text-gray-500',
+                quadrant: 'Low Friction / High Connection (Unsustainable)',
+                players: 'The Status Quo: Stressed Admins & Excel Hell',
+                dna: 'Human willpower and "Shadow IT" (Linktree, Google Forms, personal burnout).',
+                analysis: 'This is our true biggest competitor. The dedicated admin provides high connection through personal sacrifice, but suffers from unsustainable burnout (the "Human Search Engine" trap). 73% of African community leaders quit within 18 months. They have zero data on who is disengaging until members ghost. No insights, no scale, no sustainability. This is the $57B pain we solve.'
+            },
+            'turn.io': {
+                title: 'Partnership Ecosystem: Turn.io',
+                color: 'text-teal-600',
+                quadrant: 'Low Friction / Service Delivery (Clinic Model)',
+                players: 'Turn.io, Praekelt.org',
+                dna: 'Social impact WhatsApp platform (Organization-to-Beneficiary model).',
+                analysis: 'A heavyweight and highly respected partner in the social impact WhatsApp ecosystem. Turn.io excels at "Case Management" (1-on-1 organization-to-citizen chats, broadcast at scale) — the <strong>clinic model</strong>. hlomo complements this with "Community Health" (peer-to-peer group dynamics, social cohesion) — the <strong>clubhouse model</strong>. Turn.io solves for Information Delivery & Service Access; hlomo solves for Social Cohesion & Peer Support. Different data models, different AI training, different success metrics, <em>complementary value</em>. Communities need both the clinic and the clubhouse.'
+            }
+        };
+
+        // --- TAB NAVIGATION LOGIC ---
+        const tabs = ['map', 'moat', 'turn'];
+        const navButtons = {
+            'map': document.getElementById('nav-map'),
+            'moat': document.getElementById('nav-moat'),
+            'turn': document.getElementById('nav-turn')
+        };
+        const views = {
+            'map': document.getElementById('view-map'),
+            'moat': document.getElementById('view-moat'),
+            'turn': document.getElementById('view-turn')
+        };
+
+        function switchTab(tabId) {
+            tabs.forEach(id => {
+                navButtons[id].classList.remove('active');
+                views[id].classList.remove('active');
+            });
+            navButtons[tabId].classList.add('active');
+            views[tabId].classList.add('active');
+        }
+
+        // --- DYNAMIC DETAIL PANE UPDATER ---
+        const detailPane = document.getElementById('detail-pane');
+
+        function updateDetailPane(key) {
+            const data = competitorData[key];
+            if (!data) return;
+
+            detailPane.innerHTML = `
+                <div class="h-full flex flex-col">
+                    <h3 class="text-2xl font-bold ${data.color} mb-3">${data.title}</h3>
+                    <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-4">${data.quadrant}</p>
+                    
+                    <div class="flex-1 space-y-4">
+                        <div class="bg-gray-50 p-3 rounded-lg">
+                            <strong class="text-sm text-gray-700">Key Players:</strong>
+                            <p class="text-gray-800 mt-1">${data.players}</p>
+                        </div>
+                        
+                        <div class="bg-gray-50 p-3 rounded-lg">
+                            <strong class="text-sm text-gray-700">Core DNA:</strong>
+                            <p class="text-gray-800 mt-1">${data.dna}</p>
+                        </div>
+
+                        <div class="bg-indigo-50 p-3 rounded-lg border-l-4 border-indigo-600">
+                            <strong class="text-sm text-indigo-900">Analysis:</strong>
+                            <p class="text-gray-700 mt-1 text-sm leading-relaxed">${data.analysis}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // --- CHART.JS IMPLEMENTATION ---
+        document.addEventListener('DOMContentLoaded', () => {
+            const ctx = document.getElementById('gap-map-chart').getContext('2d');
+            
+            // Define competitor positions
+            // X-Axis: 0 (Commerce) to 10 (Connection)
+            // Y-Axis: 0 (Low Friction) to 10 (High Friction)
+            const datasets = [
+                {
+                    label: 'hlomo',
+                    data: [{ x: 9, y: 1, r: 20 }],
+                    backgroundColor: 'rgba(249, 115, 22, 0.8)', // hlomo orange
+                    borderColor: 'rgba(249, 115, 22, 1)',
+                    borderWidth: 3,
+                },
+                {
+                    label: 'bots',
+                    data: [{ x: 1.5, y: 1, r: 14 }],
+                    backgroundColor: 'rgba(217, 119, 6, 0.7)', // Amber
+                    borderColor: 'rgba(217, 119, 6, 1)',
+                    borderWidth: 2,
+                },
+                {
+                    label: 'gardens',
+                    data: [{ x: 9, y: 8.5, r: 14 }],
+                    backgroundColor: 'rgba(225, 29, 72, 0.7)', // Rose
+                    borderColor: 'rgba(225, 29, 72, 1)',
+                    borderWidth: 2,
+                },
+                {
+                    label: 'manual',
+                    data: [{ x: 7.5, y: 1.5, r: 16 }],
+                    backgroundColor: 'rgba(156, 163, 175, 0.7)', // Gray
+                    borderColor: 'rgba(156, 163, 175, 1)',
+                    borderWidth: 2,
+                },
+                {
+                    label: 'turn.io',
+                    data: [{ x: 4, y: 2.5, r: 10 }],
+                    backgroundColor: 'rgba(13, 148, 136, 0.7)', // Teal
+                    borderColor: 'rgba(13, 148, 136, 1)',
+                    borderWidth: 2,
+                }
+            ];
+
+            const gapMapChart = new Chart(ctx, {
+                type: 'bubble',
+                data: { datasets: datasets },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            enabled: true,
+                            backgroundColor: 'rgba(26, 43, 68, 0.95)',
+                            titleFont: { size: 14, weight: 'bold' },
+                            bodyFont: { size: 13 },
+                            padding: 12,
+                            callbacks: {
+                                title: function(context) {
+                                    const key = context[0].dataset.label;
+                                    return competitorData[key].title;
+                                },
+                                label: function(context) {
+                                    return 'Click to see full analysis';
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            min: 0,
+                            max: 10,
+                            grid: { display: false, drawBorder: false },
+                            ticks: { display: false }
+                        },
+                        y: {
+                            min: 0,
+                            max: 10,
+                            grid: { display: false, drawBorder: false },
+                            ticks: { display: false }
+                        }
+                    },
+                    onClick: (event, elements) => {
+                        if (elements.length > 0) {
+                            const element = elements[0];
+                            const datasetIndex = element.datasetIndex;
+                            const key = datasets[datasetIndex].label;
+                            updateDetailPane(key);
+                        }
+                    },
+                    onHover: (event, chartElement) => {
+                        event.native.target.style.cursor = chartElement[0] ? 'pointer' : 'default';
+                    }
+                }
+            });
+
+            // Pre-populate with hlomo's data
+            updateDetailPane('hlomo');
+        });
+    </script>
+
+</body>
+</html>

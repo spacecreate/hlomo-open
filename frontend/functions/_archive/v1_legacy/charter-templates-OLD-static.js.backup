@@ -1,0 +1,299 @@
+/**
+ * Charter Templates for Hybrid Archetypes
+ * 
+ * PURPOSE: Generate community charters based on briefing responses
+ * ARCHITECTURE: Pure archetypes + hybrid blending
+ * 
+ * CRITICAL: Charter is the "social contract" - must be crystal clear
+ */
+
+// ============================================
+// PURE ARCHETYPE CHARTERS
+// ============================================
+
+const PURE_CHARTERS = {
+  constellation: {
+    emoji: '⭐',
+    purpose: 'High-signal networking for {groupName}',
+    operatingSystem: 'Signal Over Noise',
+    protocols: [
+      '• **No Broadcasts**: DM @Bro for intros/asks (he routes privately)',
+      '• **Privacy**: Chatham House Rules - no long-term archiving',
+      '• **Etiquette**: Weekly activity, not daily chatter',
+      '• **Goal**: Wisdom & Deal Flow'
+    ]
+  },
+  
+  mesh: {
+    emoji: '💜',
+    purpose: 'A safe space for {groupName}',
+    operatingSystem: 'Memory & Warmth',
+    protocols: [
+      '• **The Vault**: @Bro auto-saves photos to Family Album',
+      '• **Support**: @Harmony tracks milestones & check-ins',
+      '• **Privacy**: Only we see our memories (not public)',
+      '• **Goal**: Connection & Safety'
+    ]
+  },
+  
+  grid: {
+    emoji: '🔴',
+    purpose: 'Fast coordination for {groupName}',
+    operatingSystem: 'Speed & Silence',
+    protocols: [
+      '• **Status Board**: @Bro posts alerts only (no chat noise)',
+      '• **Repeat Questions**: He answers in DM (reduces spam)',
+      '• **Emergency**: Tag 🚨 for urgent coordination',
+      '• **Goal**: Efficiency & Safety'
+    ]
+  },
+  
+  bridge: {
+    emoji: '🌉',
+    purpose: 'Coordination & connection for {groupName}',
+    operatingSystem: 'Active Engagement',
+    protocols: [
+      '• **Events**: @Bro tracks RSVPs and reminders',
+      '• **Resources**: @Bro organizes shared docs/links',
+      '• **Connections**: @Harmony spots common interests',
+      '• **Goal**: Engagement & Coordination'
+    ]
+  }
+};
+
+// ============================================
+// HYBRID ARCHETYPE CHARTERS
+// ============================================
+
+const HYBRID_CHARTERS = {
+  'mesh_constellation': {
+    emoji: '💙',
+    purpose: 'Support & connection for {groupName}, with a side of opportunity sharing',
+    operatingSystem: 'Warmth + Signal',
+    protocols: [
+      '• **The Vault**: @Bro auto-saves our memories (photos, milestones)',
+      '• **Support**: @Harmony tracks check-ins and connections',
+      '• **Opportunities**: Professional asks go to @Bro (he routes privately, no spam)',
+      '• **Privacy**: What\'s shared here stays here (Chatham House Rules for work stuff)',
+      '• **Goal**: Stay close AND help each other succeed'
+    ]
+  },
+  
+  'constellation_mesh': {
+    emoji: '⭐',
+    purpose: 'Professional network for {groupName}, with close personal bonds',
+    operatingSystem: 'Signal + Warmth',
+    protocols: [
+      '• **Signal Brokerage**: @Bro routes professional asks privately',
+      '• **Emotional Support**: @Harmony notices when someone\'s quiet',
+      '• **Memory**: Important moments get saved (work wins + personal milestones)',
+      '• **Privacy**: Chatham House Rules - trust layer enforced',
+      '• **Goal**: Succeed together professionally, stay close personally'
+    ]
+  },
+  
+  'constellation_bridge': {
+    emoji: '⭐',
+    purpose: 'Professional community exploring {groupName}',
+    operatingSystem: 'Signal + Engagement',
+    protocols: [
+      '• **Learning**: @Bro tracks discussions & shared resources',
+      '• **Opportunities**: Professional asks routed privately (no group spam)',
+      '• **Events**: @Bro coordinates meetups and deadlines',
+      '• **Support**: @Harmony spots common interests and suggests syncs',
+      '• **Goal**: Grow together professionally and intellectually'
+    ]
+  },
+  
+  'bridge_constellation': {
+    emoji: '🌉',
+    purpose: 'Active community for {groupName} with professional focus',
+    operatingSystem: 'Engagement + Signal',
+    protocols: [
+      '• **Events & Discussions**: @Bro keeps us organized',
+      '• **Opportunity Routing**: Professional asks go through @Bro (private, not group spam)',
+      '• **Connections**: @Harmony spots synergies and suggests coffee chats',
+      '• **Resources**: @Bro maintains our shared knowledge base',
+      '• **Goal**: Stay engaged AND capitalize on opportunities'
+    ]
+  },
+  
+  'mesh_grid': {
+    emoji: '🏘️',
+    purpose: 'Family coordination for {groupName} residents',
+    operatingSystem: 'Memory + Utility',
+    protocols: [
+      '• **Status Board**: @Bro posts estate alerts (gate, security, utilities)',
+      '• **The Vault**: @Bro saves family photos and important docs',
+      '• **Emergency**: Tag 🚨 for urgent coordination',
+      '• **Support**: @Harmony tracks family milestones and check-ins',
+      '• **Goal**: Stay safe AND stay connected'
+    ]
+  },
+  
+  'grid_mesh': {
+    emoji: '🏘️',
+    purpose: 'Neighbourhood coordination for {groupName} with family ties',
+    operatingSystem: 'Speed + Memory',
+    protocols: [
+      '• **Fast Alerts**: @Bro posts urgent updates (security, utilities)',
+      '• **Family Moments**: Photos and milestones get archived',
+      '• **Quiet Mode**: Birthday spam collapsed (we keep comms clear)',
+      '• **Support**: @Harmony notices when family needs help',
+      '• **Goal**: Coordinate efficiently, celebrate together'
+    ]
+  },
+  
+  'mesh_bridge': {
+    emoji: '💜',
+    purpose: 'Support & shared interest for {groupName}',
+    operatingSystem: 'Warmth + Engagement',
+    protocols: [
+      '• **The Vault**: @Bro saves our memories and shared discoveries',
+      '• **Events**: @Bro coordinates meetups and activities',
+      '• **Support**: @Harmony tracks emotional check-ins',
+      '• **Connections**: @Harmony spots common interests for deeper bonds',
+      '• **Goal**: Stay close through shared experiences'
+    ]
+  },
+  
+  'bridge_mesh': {
+    emoji: '🌉',
+    purpose: 'Active community for {groupName} with deep personal bonds',
+    operatingSystem: 'Engagement + Warmth',
+    protocols: [
+      '• **Events & Activities**: @Bro keeps us organized and engaged',
+      '• **Memory Lane**: Important moments get archived',
+      '• **Check-ins**: @Harmony notices when someone\'s been quiet',
+      '• **Connections**: Shared interests become deeper friendships',
+      '• **Goal**: Stay active AND stay close'
+    ]
+  }
+};
+
+// ============================================
+// CHARTER GENERATION FUNCTION
+// ============================================
+
+/**
+ * Generate charter text based on archetype configuration
+ * 
+ * @param {Object} config - Charter configuration
+ * @param {string} config.groupName - WhatsApp group name
+ * @param {string} config.primaryArchetype - Primary archetype (constellation/mesh/grid/bridge)
+ * @param {string|null} config.secondaryArchetype - Secondary archetype (or null for pure)
+ * @param {string} config.interventionLevel - 'high' or 'low'
+ * @param {boolean} config.vaultEnabled - Whether vault is active
+ * @param {string} config.adminName - Display name of admin who configured
+ * @returns {string} Formatted charter text
+ */
+function generateCharter(config) {
+  const {
+    groupName,
+    primaryArchetype,
+    secondaryArchetype,
+    interventionLevel,
+    vaultEnabled,
+    adminName
+  } = config;
+  
+  // Determine which template to use
+  let template;
+  
+  if (!secondaryArchetype) {
+    // Pure archetype
+    template = PURE_CHARTERS[primaryArchetype];
+  } else {
+    // Hybrid archetype
+    const hybridKey = `${primaryArchetype}_${secondaryArchetype}`;
+    template = HYBRID_CHARTERS[hybridKey];
+    
+    if (!template) {
+      console.warn(`⚠️ No hybrid template for ${hybridKey}, falling back to primary`);
+      template = PURE_CHARTERS[primaryArchetype];
+    }
+  }
+  
+  // Customize protocols based on intervention level and vault settings
+  let protocols = [...template.protocols];
+  
+  // Adjust vault protocol if disabled
+  if (!vaultEnabled && protocols.some(p => p.includes('Vault') || p.includes('saves'))) {
+    protocols = protocols.map(p => {
+      if (p.includes('Vault') || p.includes('auto-saves')) {
+        return p.replace('auto-saves', 'does NOT save')
+                .replace('saves', 'does NOT save')
+                .replace('get saved', 'are NOT saved')
+                .replace('get archived', 'are NOT archived');
+      }
+      return p;
+    });
+  }
+  
+  // Add intervention clarification if high
+  if (interventionLevel === 'high') {
+    const hasNoiseProtocol = protocols.some(p => 
+      p.includes('spam') || p.includes('noise') || p.includes('quiet')
+    );
+    
+    if (!hasNoiseProtocol) {
+      protocols.splice(1, 0, '• **Noise Control**: Birthday spam collapsed, daily summaries enabled');
+    }
+  }
+  
+  // Build charter text
+  const charterText = `${template.emoji} **COMMUNITY CHARTER**
+
+**Purpose**: ${template.purpose.replace('{groupName}', groupName)}
+**Operating System**: ${template.operatingSystem}
+
+**PROTOCOLS:**
+${protocols.join('\n')}
+
+**Configured by**: @${adminName}
+**Questions?** Reply "@Bro help"`;
+  
+  return charterText;
+}
+
+// ============================================
+// CHARTER EXPLANATION (For Members)
+// ============================================
+
+/**
+ * Generate plain-English explanation of charter
+ * Used when members type "@Bro explain charter"
+ * 
+ * @param {string} primaryArchetype - Primary archetype
+ * @param {string|null} secondaryArchetype - Secondary archetype
+ * @returns {string} Plain English explanation
+ */
+function explainCharter(primaryArchetype, secondaryArchetype) {
+  const explanations = {
+    constellation: 'This is a professional network. We keep noise low and route opportunities privately.',
+    mesh: 'This is a close support group. We save memories and check in on each other.',
+    grid: 'This is a coordination channel. We post status updates and handle emergencies.',
+    bridge: 'This is an active community. We organize events and share resources.'
+  };
+  
+  let explanation = `The Charter is our operating agreement. ${explanations[primaryArchetype]}`;
+  
+  if (secondaryArchetype) {
+    explanation += ` We also ${explanations[secondaryArchetype].toLowerCase()}`;
+  }
+  
+  explanation += `\n\nIf something's not working, the Admin can change settings anytime by DMing me "Change settings".`;
+  
+  return explanation;
+}
+
+// ============================================
+// EXPORTS
+// ============================================
+
+module.exports = {
+  generateCharter,
+  explainCharter,
+  PURE_CHARTERS,
+  HYBRID_CHARTERS
+};

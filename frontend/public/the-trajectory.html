@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="The Arc of the Group maps the predictable decline of unmanaged WhatsApp communities and shows how Resident Stewardship restores structure, memory, and signal.">
+    <meta property="og:title" content="The Arc of the Group | hlomo">
+    <meta property="og:description" content="From shared vision to digital noise: a field guide to WhatsApp group entropy, and the governance layer that reverses it.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://hlomo.com/the-trajectory">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://hlomo.com/the-trajectory">
+    <title>The Arc of the Group | hlomo</title>
+    <link rel="icon" type="image/png" href="/images/hlomo-favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #102135;
+            --paper: #f7f4ec;
+            --line: #d8d2c6;
+            --accent: #c35618;
+            --mist: #e8edf5;
+            --cta: #14304e;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: 'Manrope', sans-serif;
+            background: linear-gradient(180deg, #f4f1e8 0%, #fbfaf7 38%, #f5f8fc 100%);
+            color: var(--ink);
+        }
+        .wrap {
+            width: min(1100px, calc(100% - 2rem));
+            margin: 0 auto;
+        }
+        .hero {
+            padding: 5.2rem 0 3rem;
+        }
+        .eyebrow {
+            font-size: 0.68rem;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            font-weight: 800;
+            color: #4c607a;
+        }
+        h1, h2, h3 {
+            font-family: 'Fraunces', serif;
+            line-height: 1.05;
+            margin: 0;
+            color: #132942;
+        }
+        h1 {
+            margin-top: 0.7rem;
+            font-size: clamp(2rem, 4.9vw, 4.1rem);
+            max-width: 14ch;
+        }
+        .lede {
+            margin-top: 1.2rem;
+            max-width: 68ch;
+            color: #2d435e;
+            font-size: clamp(1rem, 2.2vw, 1.26rem);
+            line-height: 1.6;
+        }
+        .notice {
+            margin-top: 1.2rem;
+            padding: 0.75rem 0.9rem;
+            border-left: 4px solid var(--accent);
+            background: rgba(195, 86, 24, 0.08);
+            color: #6f3d1a;
+            font-size: 0.9rem;
+        }
+        .share-strip {
+            margin-top: 1.25rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.7rem;
+            align-items: center;
+        }
+        .share-label {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            font-weight: 800;
+            color: #4c607a;
+        }
+        .share-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 42px;
+            padding: 0.72rem 0.95rem;
+            border-radius: 999px;
+            border: 1px solid #b9c8db;
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--cta);
+            font-size: 0.76rem;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .share-link:hover {
+            background: #fff;
+            border-color: #8ea3be;
+        }
+        .share-feedback {
+            min-height: 1.1rem;
+            font-size: 0.82rem;
+            color: #385071;
+            font-weight: 700;
+        }
+        .stages {
+            display: grid;
+            gap: 1.15rem;
+            margin-top: 2.2rem;
+        }
+        .stage {
+            border: 1px solid var(--line);
+            background: #fff;
+            border-radius: 20px;
+            padding: 1rem;
+            display: grid;
+            gap: 0.85rem;
+        }
+        .stage-tag {
+            display: inline-flex;
+            width: fit-content;
+            border-radius: 999px;
+            border: 1px solid #c9d5e5;
+            background: #f4f9ff;
+            color: #365272;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            font-weight: 800;
+            letter-spacing: 0.14em;
+            padding: 0.34rem 0.64rem;
+        }
+        .stage p {
+            margin: 0;
+            color: #2a405a;
+            line-height: 1.6;
+            font-size: 0.98rem;
+        }
+        .phone-shot {
+            background: linear-gradient(180deg, #edf4ff 0%, #fbfeff 100%);
+            border: 1px solid #d1deef;
+            border-radius: 26px;
+            padding: 0.72rem;
+            max-width: 470px;
+        }
+        .phone-screen {
+            border-radius: 18px;
+            background: #e7ddd1;
+            padding: 0.72rem;
+            border: 1px solid #d8ccbc;
+        }
+        .chat-bubble {
+            max-width: 92%;
+            margin-bottom: 0.44rem;
+            border-radius: 14px;
+            padding: 0.5rem 0.6rem;
+            font-size: 0.84rem;
+            line-height: 1.4;
+            box-shadow: 0 2px 4px rgba(15, 24, 36, 0.08);
+        }
+        .from {
+            background: #ffffff;
+            border: 1px solid #d7d7d7;
+        }
+        .to {
+            margin-left: auto;
+            background: #d4f7c8;
+            border: 1px solid #b8e6a8;
+        }
+        .meta {
+            display: block;
+            margin-top: 0.18rem;
+            font-size: 0.64rem;
+            color: #4f6785;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+        .danger {
+            border-color: #dfb4a0;
+            background: linear-gradient(180deg, #fff5f1 0%, #fff 100%);
+        }
+        .success-path {
+            margin-top: 2.8rem;
+            border: 1px solid #b8d4c0;
+            background: linear-gradient(160deg, #f5fff6 0%, #f9fdf9 100%);
+            border-radius: 22px;
+            padding: 1.2rem;
+        }
+        .success-grid {
+            display: grid;
+            gap: 1rem;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            margin-top: 1rem;
+        }
+        .success-card {
+            border: 1px solid #c7e0cc;
+            border-radius: 16px;
+            background: #fff;
+            padding: 0.9rem;
+        }
+        .cta {
+            margin: 3rem 0 4rem;
+            border-radius: 24px;
+            border: 1px solid #b9c8db;
+            background: radial-gradient(circle at 20% 0%, rgba(195, 86, 24, 0.16), transparent 34%), #f2f7ff;
+            padding: 1.4rem;
+        }
+        .cta h2 { font-size: clamp(1.6rem, 3.3vw, 2.5rem); }
+        .cta p {
+            color: #2a4363;
+            line-height: 1.6;
+            max-width: 72ch;
+        }
+        .form-grid {
+            display: grid;
+            gap: 0.7rem;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        }
+        label {
+            display: grid;
+            gap: 0.36rem;
+            font-size: 0.76rem;
+            text-transform: uppercase;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            color: #385071;
+        }
+        input, select, textarea {
+            border: 1px solid #b9c8db;
+            border-radius: 10px;
+            padding: 0.58rem 0.64rem;
+            font: inherit;
+            background: #fff;
+        }
+        textarea { min-height: 110px; resize: vertical; }
+        .btn-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+            margin-top: 0.8rem;
+        }
+        .btn {
+            border: 0;
+            border-radius: 999px;
+            padding: 0.72rem 1.12rem;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            cursor: pointer;
+        }
+        .btn-primary { background: var(--cta); color: #fff; }
+        .btn-secondary { background: var(--accent); color: #fff; }
+        .status {
+            margin-top: 0.7rem;
+            font-size: 0.9rem;
+            color: #285a33;
+            font-weight: 700;
+            min-height: 1.2rem;
+        }
+        .status.error { color: #8e2f1f; }
+    </style>
+</head>
+<body>
+    <main class="wrap">
+        <section class="hero">
+            <p class="eyebrow">Trajectory Intelligence</p>
+            <h1>The Arc of the Group: From Shared Vision to Digital Noise.</h1>
+            <p class="lede">This is the predictable trajectory of unmanaged WhatsApp communities. The names change. The entropy pattern does not. If you recognize your group below, you are not failing. You are missing a governance layer.</p>
+            <p class="notice">Synthetic but realistic composite snippets. These examples are built from recurring field patterns across neighborhood, heritage, alumni, and support groups.</p>
+            <div class="share-strip" aria-label="Share this article">
+                <span class="share-label">Share this article</span>
+                <button type="button" class="share-link" id="share-native-btn">Share</button>
+                <button type="button" class="share-link" id="share-copy-btn">Copy Link</button>
+                <a class="share-link" id="share-whatsapp-link" href="https://wa.me/?text=https%3A%2F%2Fhlomo.com%2Fthe-trajectory" target="_blank" rel="noreferrer">WhatsApp</a>
+                <a class="share-link" id="share-linkedin-link" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fhlomo.com%2Fthe-trajectory" target="_blank" rel="noreferrer">LinkedIn</a>
+                <a class="share-link" id="share-x-link" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fhlomo.com%2Fthe-trajectory&amp;text=The%20Arc%20of%20the%20Group%3A%20From%20Shared%20Vision%20to%20Digital%20Noise" target="_blank" rel="noreferrer">X</a>
+            </div>
+            <div id="share-feedback" class="share-feedback" aria-live="polite"></div>
+        </section>
+
+        <section class="stages" aria-label="Trajectory stages">
+            <article class="stage">
+                <span class="stage-tag">Stage 1 · The Honeymoon</span>
+                <h2>The Spark</h2>
+                <p>The group starts with high intent: heritage, safety, reunion, service. Participation is sincere. Shared purpose is visible.</p>
+                <div class="phone-shot">
+                    <div class="phone-screen">
+                        <div class="chat-bubble from">So glad we finally started this! Let's keep this space for our history.<span class="meta">08:12 · Heritage Lead</span></div>
+                        <div class="chat-bubble to">Agreed! I have so many old photos to share.<span class="meta">08:13 · Coordinator</span></div>
+                        <div class="chat-bubble from">Let's create a memory trail by decade. 70s first?<span class="meta">08:16 · Archivist</span></div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="stage">
+                <span class="stage-tag">Stage 2 · The Clutter</span>
+                <h2>The Logistics Fail</h2>
+                <p>Operational noise arrives: lost keys, plumbing, bins, gate clicks, favors, reminders. Logistics bury narrative and context.</p>
+                <div class="phone-shot">
+                    <div class="phone-screen">
+                        <div class="chat-bubble from">Has anyone seen the photo of the old well? It was posted last week.<span class="meta">11:24 · Heritage Lead</span></div>
+                        <div class="chat-bubble to">Scroll up? I think it was after the discussion about bin collection.<span class="meta">11:25 · Member</span></div>
+                        <div class="chat-bubble from">Can we keep this group for history only please? Use the other group for bins.<span class="meta">11:27 · Elder</span></div>
+                        <div class="chat-bubble to">Also anyone know a plumber for Unit 14? urgent.<span class="meta">11:29 · Resident</span></div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="stage">
+                <span class="stage-tag">Stage 3 · The Silence</span>
+                <h2>The Withdrawal</h2>
+                <p>The meaningful contributors mute or leave. Not because they do not care. Because they cannot compete with uninterrupted ping-noise.</p>
+                <div class="phone-shot">
+                    <div class="phone-screen">
+                        <div class="chat-bubble from">[35 unread messages about a lost cat]<span class="meta">Unread Window</span></div>
+                        <div class="chat-bubble to">[The Heritage Lead leaves the group]<span class="meta">System</span></div>
+                        <div class="chat-bubble from">Can someone summarise what happened this week?<span class="meta">07:03 · Quiet Member</span></div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="stage danger">
+                <span class="stage-tag">Stage 4 · Heavy Weather</span>
+                <h2>The Structural Risk</h2>
+                <p>Crisis exposes the lack of structure: rumor loops, legal exposure, health misinformation, escalations without authority.</p>
+                <div class="phone-shot">
+                    <div class="phone-screen">
+                        <div class="chat-bubble from">I heard the city is selling the park. Is this true??<span class="meta">18:42 · Parent</span></div>
+                        <div class="chat-bubble to">My cousin said they already signed papers. We need to protest tonight.<span class="meta">18:43 · Influencer</span></div>
+                        <div class="chat-bubble from">Wait, that's not right. Who is in charge here? Does anyone actually know the truth?<span class="meta">18:46 · Committee Member</span></div>
+                        <div class="chat-bubble to">Emergency: incorrect insulin advice shared above. Please delete and verify now.<span class="meta">18:48 · Nurse</span></div>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <section class="success-path" id="success-path">
+            <p class="eyebrow">The Success Path</p>
+            <h2>How RI reverses entropy</h2>
+            <div class="success-grid">
+                <article class="success-card">
+                    <h3>TWN | Heritage Estate</h3>
+                    <p>Steward separates archive-grade memory from day-to-day logistics. Family stories remain searchable, preserved, and context-linked.</p>
+                </article>
+                <article class="success-card">
+                    <h3>Legends | Alumni Estate</h3>
+                    <p>Resident Intelligence rebuilds cadence: event signals, follow-up loops, and role-based updates without flooding the whole network.</p>
+                </article>
+                <article class="success-card">
+                    <h3>Bazaar | Commerce Layer</h3>
+                    <p>Steward routes trade and requests into dedicated rails so trust can scale without contaminating safety or heritage channels.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="cta" id="recognize">
+            <p class="eyebrow">Do You Recognize This?</p>
+            <h2>Your group is not broken. It is unmanaged.</h2>
+            <p>hlomo OS introduces Resident Stewardship to hold the line: noise from history, logistics from life-safety, urgency from rumor. Request a Sovereign Key for your Estate and open an Airlock application.</p>
+
+            <form id="estate-application-form" novalidate>
+                <div class="form-grid">
+                    <label>
+                        Full Name
+                        <input type="text" name="fullName" required>
+                    </label>
+                    <label>
+                        Work Email
+                        <input type="email" name="email" required>
+                    </label>
+                    <label>
+                        Estate Type
+                        <select name="estateType" required>
+                            <option value="">Select one</option>
+                            <option value="heritage">Heritage / Family</option>
+                            <option value="alumni">Alumni / Legends</option>
+                            <option value="bazaar">Bazaar / Commerce</option>
+                            <option value="neighborhood">Neighborhood / Civic</option>
+                        </select>
+                    </label>
+                    <label>
+                        Member Count
+                        <select name="memberCount" required>
+                            <option value="">Select range</option>
+                            <option value="1-50">1-50</option>
+                            <option value="51-200">51-200</option>
+                            <option value="201-500">201-500</option>
+                            <option value="500+">500+</option>
+                        </select>
+                    </label>
+                </div>
+                <label style="margin-top:0.7rem; display:grid;">
+                    What stage best describes your current group trajectory?
+                    <select name="trajectoryStage" required>
+                        <option value="">Select stage</option>
+                        <option value="spark">Stage 1: Spark</option>
+                        <option value="clutter">Stage 2: Clutter</option>
+                        <option value="silence">Stage 3: Silence</option>
+                        <option value="heavy-weather">Stage 4: Heavy Weather</option>
+                    </select>
+                </label>
+                <label style="margin-top:0.7rem; display:grid;">
+                    Context for the Steward
+                    <textarea name="context" placeholder="What is currently hardest to manage in your WhatsApp group?"></textarea>
+                </label>
+
+                <div class="btn-row">
+                    <button type="submit" class="btn btn-primary">Request a Sovereign Key</button>
+                    <button type="button" id="ask-steward-btn" class="btn btn-secondary">Ask the Steward First</button>
+                </div>
+                <div id="application-status" class="status"></div>
+            </form>
+        </section>
+    </main>
+
+    <script type="module" src="/js/firebase-init.js"></script>
+    <script src="/js/hlomo-live-chat.js"></script>
+    <script type="module">
+        import { functions } from '/js/firebase-init.js';
+        import { httpsCallable } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-functions.js';
+
+        const form = document.getElementById('estate-application-form');
+        const statusEl = document.getElementById('application-status');
+        const askStewardBtn = document.getElementById('ask-steward-btn');
+        const shareNativeBtn = document.getElementById('share-native-btn');
+        const shareCopyBtn = document.getElementById('share-copy-btn');
+        const shareWhatsAppLink = document.getElementById('share-whatsapp-link');
+        const shareLinkedInLink = document.getElementById('share-linkedin-link');
+        const shareXLink = document.getElementById('share-x-link');
+        const shareFeedback = document.getElementById('share-feedback');
+
+        let submitEstateApplication = null;
+        const shareUrl = window.location.href;
+        const shareTitle = 'The Arc of the Group | hlomo';
+        const shareText = 'From shared vision to digital noise: a field guide to WhatsApp group entropy, and the governance layer that reverses it.';
+
+        const encodedUrl = encodeURIComponent(shareUrl);
+        const encodedText = encodeURIComponent(shareText);
+
+        shareWhatsAppLink.href = `https://wa.me/?text=${encodedText}%20${encodedUrl}`;
+        shareLinkedInLink.href = `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`;
+        shareXLink.href = `https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedText}`;
+
+        function setShareFeedback(message, isError = false) {
+            shareFeedback.textContent = message;
+            shareFeedback.style.color = isError ? '#8e2f1f' : '#385071';
+        }
+
+        document.addEventListener('firebase-ready', () => {
+            submitEstateApplication = httpsCallable(functions, 'submitEstateApplication');
+        });
+
+        shareNativeBtn.addEventListener('click', async () => {
+            if (!navigator.share) {
+                setShareFeedback('Native sharing is not available in this browser. Use Copy Link instead.', true);
+                return;
+            }
+
+            try {
+                await navigator.share({
+                    title: shareTitle,
+                    text: shareText,
+                    url: shareUrl
+                });
+                setShareFeedback('Share sheet opened.');
+            } catch (error) {
+                if (error?.name !== 'AbortError') {
+                    setShareFeedback('Unable to open the share sheet right now.', true);
+                }
+            }
+        });
+
+        shareCopyBtn.addEventListener('click', async () => {
+            try {
+                await navigator.clipboard.writeText(shareUrl);
+                setShareFeedback('Link copied to clipboard.');
+            } catch {
+                setShareFeedback('Unable to copy the link automatically.', true);
+            }
+        });
+
+        form.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            statusEl.textContent = '';
+            statusEl.classList.remove('error');
+
+            if (!submitEstateApplication) {
+                statusEl.textContent = 'Service warming up. Please retry in a few seconds.';
+                statusEl.classList.add('error');
+                return;
+            }
+
+            const payload = {
+                fullName: form.fullName.value.trim(),
+                email: form.email.value.trim(),
+                estateType: form.estateType.value,
+                memberCount: form.memberCount.value,
+                trajectoryStage: form.trajectoryStage.value,
+                context: form.context.value.trim(),
+                source: 'trajectory-article'
+            };
+
+            try {
+                const response = await submitEstateApplication(payload);
+                if (response?.data?.success) {
+                    statusEl.textContent = 'Application received. The Airlock will contact you shortly.';
+                    form.reset();
+                    return;
+                }
+                throw new Error('No success response');
+            } catch (error) {
+                statusEl.textContent = 'Unable to submit right now. Please try again or email info@hlomo.com.';
+                statusEl.classList.add('error');
+            }
+        });
+
+        askStewardBtn.addEventListener('click', () => {
+            if (window.stewardConcierge && typeof window.stewardConcierge.openAndAsk === 'function') {
+                window.stewardConcierge.openAndAsk('what_estate');
+            }
+        });
+    </script>
+</body>
+</html>

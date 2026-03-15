@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join Hlomo | Sovereign Community Infrastructure</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'hlomo-blue': '#1A2B44',
+                        'hlomo-orange': '#F97316',
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .hero-gradient { background: linear-gradient(135deg, #1A2B44 0%, #0F172A 100%); }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen flex flex-col">
+
+    <header class="p-6">
+        <div class="container mx-auto flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2">
+                <img src="images/newlogo.png" alt="Hlomo" class="h-8">
+                <span class="text-xl font-bold text-hlomo-blue">hlomo</span>
+            </a>
+            <p class="text-sm text-gray-500 font-medium">Already have an account? <a href="auth.html" class="text-hlomo-orange font-bold hover:underline">Log In</a></p>
+        </div>
+    </header>
+
+    <main class="flex-1 flex items-center justify-center p-6">
+        <div class="max-w-4xl w-full grid md:grid-cols-2 bg-white rounded-[32px] shadow-2xl overflow-hidden border border-gray-100">
+            
+            <div class="hero-gradient p-12 text-white flex flex-col justify-between hidden md:flex">
+                <div>
+                    <h1 class="text-4xl font-playfair font-bold mb-6 leading-tight">Reclaim Your <br><span class="text-hlomo-orange">Community Signal.</span></h1>
+                    <ul class="space-y-6">
+                        <li class="flex gap-4">
+                            <span class="text-hlomo-orange text-xl"><i class="fas fa-shield-alt"></i></span>
+                            <p class="text-blue-100 text-sm"><strong>Sovereign Data:</strong> You own the ledger. We just provide the infrastructure.</p>
+                        </li>
+                        <li class="flex gap-4">
+                            <span class="text-hlomo-orange text-xl"><i class="fas fa-bell"></i></span>
+                            <p class="text-blue-100 text-sm"><strong>Noise Control:</strong> Steward handles the logistics so you can focus on leadership.</p>
+                        </li>
+                        <li class="flex gap-4">
+                            <span class="text-hlomo-orange text-xl"><i class="fas fa-fingerprint"></i></span>
+                            <p class="text-blue-100 text-sm"><strong>Privacy First:</strong> "Anonymization for Intent" protects your members' identities.</p>
+                        </li>
+                    </ul>
+                </div>
+                <div class="pt-8 border-t border-white/10">
+                    <p class="text-[10px] uppercase tracking-[0.2em] font-black text-hlomo-orange">Infrastructure for Chapter 3</p>
+                </div>
+            </div>
+
+            <div class="p-12">
+                <h2 class="text-2xl font-bold text-hlomo-blue mb-2">Create Your Estate</h2>
+                <p class="text-gray-500 text-sm mb-8">Start building resilient community infrastructure today.</p>
+
+                <form id="signup-form" class="space-y-5">
+                    <div>
+                        <label class="block text-[10px] font-black uppercase tracking-widest text-gray-400 mb-2">Full Name</label>
+                        <input type="text" id="name" required class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-hlomo-orange transition" placeholder="Name">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-black uppercase tracking-widest text-gray-400 mb-2">Email Address</label>
+                        <input type="email" id="email" required class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-hlomo-orange transition" placeholder="resident@sovereign.estate">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-black uppercase tracking-widest text-gray-400 mb-2">Create Password</label>
+                        <input type="password" id="password" required class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-hlomo-orange transition" placeholder="••••••••">
+                    </div>
+
+                    <div id="error-message" class="hidden bg-red-50 text-red-600 text-xs p-4 rounded-lg border border-red-100"></div>
+
+                    <button type="submit" id="submit-btn" class="w-full bg-hlomo-blue text-white font-bold py-4 rounded-xl shadow-xl hover:bg-slate-800 transition transform active:scale-[0.98]">
+                        Create Account
+                    </button>
+                </form>
+
+                <div class="mt-8 pt-8 border-t border-gray-100 text-center">
+                    <p class="text-[10px] text-gray-400 leading-relaxed uppercase tracking-tight">
+                        By signing up, you agree to the <br>
+                        <a href="privacy.html" class="underline hover:text-hlomo-orange">Sovereign Data Protocol</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="success-modal" class="fixed inset-0 bg-hlomo-blue/90 backdrop-blur-md z-50 hidden items-center justify-center p-6">
+        <div class="max-w-md w-full bg-white rounded-[40px] p-10 text-center shadow-2xl">
+            <div class="text-6xl mb-6">🤙</div>
+            <h2 class="text-2xl font-black text-hlomo-blue mb-4">Welcome to the Desk.</h2>
+            <p class="text-gray-600 mb-8 leading-relaxed">Your sovereign account has been provisioned. Let's set up your first community lobby.</p>
+            <button onclick="window.location.href='admin.html'" class="w-full bg-hlomo-orange text-white font-bold py-4 rounded-2xl shadow-xl hover:bg-orange-600 transition">
+                Enter Dashboard
+            </button>
+        </div>
+    </div>
+
+    <script type="module">
+        import { auth, db } from './js/firebase-init.js';
+        import { createUserWithEmailAndPassword, updateProfile } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import { doc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        const signupForm = document.getElementById('signup-form');
+        const errorDiv = document.getElementById('error-message');
+        const submitBtn = document.getElementById('submit-btn');
+        const successModal = document.getElementById('success-modal');
+
+        signupForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            errorDiv.classList.add('hidden');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Provisioning...';
+
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            try {
+                // 1. Create Auth User
+                const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+                const user = userCredential.user;
+
+                // 2. Update Profile Name
+                await updateProfile(user, { displayName: name });
+
+                // 3. Create Firestore User Record
+                await setDoc(doc(db, "users", user.uid), {
+                    uid: user.uid,
+                    displayName: name,
+                    email: email,
+                    role: 'admin',
+                    createdAt: serverTimestamp(),
+                    status: 'active',
+                    onboardingComplete: false
+                });
+
+                // 4. Show Success
+                successModal.classList.remove('hidden');
+                successModal.classList.add('flex');
+
+            } catch (error) {
+                console.error("Signup Error:", error);
+                errorDiv.innerText = error.message.replace("Firebase: ", "");
+                errorDiv.classList.remove('hidden');
+                submitBtn.disabled = false;
+                submitBtn.innerText = 'Create Account';
+            }
+        });
+    </script>
+
+</body>
+</html>
